@@ -1465,7 +1465,7 @@ def api_get_product_dinh_muc(request):
     return JsonResponse({
         'success': True,
         'product_id': product_id,
-        'ten_san_pham': (product.ten_khac.strip().capitalize() if product.ten_khac else product.ten_sp_chinh.strip().capitalize()),
+        'ten_san_pham': product.ten_sp_chinh or '',
         'materials': materials,
     })
 
@@ -1516,7 +1516,7 @@ def orders_create(request):
             except VatTu.DoesNotExist:
                 continue
 
-            ten_sp = (san_pham.ten_khac.strip().capitalize() if san_pham.ten_khac else san_pham.ten_sp_chinh.strip().capitalize())
+            ten_sp = san_pham.ten_sp_chinh or ''
 
             # Lấy định mức NVL từ bảng DinhMucNguyenVatLieu
             dinh_muc_records = DinhMucNguyenVatLieu.objects.filter(
@@ -1580,7 +1580,7 @@ def api_get_order_data_for_edit(request):
         if sp_id not in seen_products:
             seen_products[sp_id] = {
                 'product_id': sp_id,
-                'ten_san_pham': record.ten_san_pham or (record.id_san_pham.ten_khac.strip().capitalize() if record.id_san_pham.ten_khac else record.id_san_pham.ten_sp_chinh.strip().capitalize()),
+                'ten_san_pham': record.id_san_pham.ten_sp_chinh if record.id_san_pham and record.id_san_pham.ten_sp_chinh else (record.ten_san_pham or ''),
                 'so_luong_san_pham': record.so_luong_san_pham or 0,
             }
             products.append(seen_products[sp_id])
@@ -1639,7 +1639,7 @@ def orders_update(request):
             except VatTu.DoesNotExist:
                 continue
 
-            ten_sp = (san_pham.ten_khac.strip().capitalize() if san_pham.ten_khac else san_pham.ten_sp_chinh.strip().capitalize())
+            ten_sp = san_pham.ten_sp_chinh or ''
 
             dinh_muc_records = DinhMucNguyenVatLieu.objects.filter(
                 id_san_pham=product_id

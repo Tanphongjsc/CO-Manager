@@ -62,7 +62,7 @@ document.addEventListener('DOMContentLoaded', function() {
         row.className = 'product-row';
 
         row.innerHTML = `
-            <select class="form-control product-select" style="flex:2;">
+            <select class="form-control product-select" style="flex:4;">
                 ${productOptionsHTML}
             </select>
             <input type="number" class="form-control product-qty" placeholder="Số lượng" min="0" step="0.01" style="flex:1;">

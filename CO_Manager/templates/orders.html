@@ -4,8 +4,14 @@
 {% block title %}Quản lý Đơn hàng - Danh sách{% endblock %}
 
 {% block css %}
-<link rel="stylesheet" href="{% static 'css/orders.css' %}">
-<link rel="stylesheet" href="{% static 'css/customer_management.css' %}">
+<link rel="stylesheet" href="{% static 'css/orders.css' %}?v=1.1">
+<link rel="stylesheet" href="{% static 'css/customer_management.css' %}?v=1.1">
+<style>
+    .modal-content-wide {
+        max-width: 1300px !important;
+        width: 95% !important;
+    }
+</style>
 {% endblock %}
 
 {% block content %}
@@ -105,10 +111,10 @@
                     <label>Sản phẩm trong đơn hàng:</label>
                     <div id="product-list" class="product-list-container">
                         <div class="product-row" data-index="0">
-                            <select class="form-control product-select" style="flex:2;">
+                            <select class="form-control product-select" style="flex:4;">
                                 <option value="">-- Chọn sản phẩm --</option>
                                 {% for product in products %}
-                                <option value="{{ product.id_san_pham }}">{{ product.ten_khac }}</option>
+                                <option value="{{ product.id_san_pham }}">{{ product.ten_sp_chinh }}</option>
                                 {% endfor %}
                             </select>
                             <input type="number" class="form-control product-qty" placeholder="Số lượng" min="0" step="0.01" style="flex:1;">
@@ -227,5 +233,5 @@
 {% endblock %}
 
 {% block javascript %}
-<script src="{% static 'js/orders.js' %}"></script>
+<script src="{% static 'js/orders.js' %}?v=1.1"></script>
 {% endblock %}
