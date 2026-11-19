@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!this.value) return;
 
         const timestamp = new Date().getTime();
-        const url = `/api/get_lenh_san_xuat_all/?ma_don_hang=${encodeURIComponent(this.value)}&_=${timestamp}`;
+        const url = `${CO_BASE}/api/get_lenh_san_xuat_all/?ma_don_hang=${encodeURIComponent(this.value)}&_=${timestamp}`;
 
         productionSelect.innerHTML = '<option value="">Đang tải...</option>';
 
@@ -69,7 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Xử lý nút TẠO MỚI
     createNewBtn?.addEventListener('click', function () {
-        window.location.href = '/wo/create/';
+        window.location.href = CO_BASE + '/wo/create/';
     });
 
     // Lấy CSRF token
@@ -95,7 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     this.disabled = true;
                     this.style.backgroundColor = '#6c757d';
 
-                    fetch(`/api/wo/delete/${id}/`, {
+                    fetch(`${CO_BASE}/api/wo/delete/${id}/`, {
                         method: 'DELETE',
                         headers: {
                             'Content-Type': 'application/json',

@@ -62,7 +62,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
             try {
                 // Gửi yêu cầu POST đến API để xóa
-                const response = await fetch(`/api/blendingratios/delete/${pk}/`, {
+                const response = await fetch(`${CO_BASE}/api/blendingratios/delete/${pk}/`, {
                     method: 'POST',
                     headers: {
                         'X-CSRFToken': getCsrfToken(),

@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', function () {
     async function callExportApi(format) {
         try {
             const pk = dataStore.id_lenh_san_xuat;
-            const response = await fetch(`/api/blendingratios/export/${pk}/?format=${format}`);
+            const response = await fetch(`${CO_BASE}/api/blendingratios/export/${pk}/?format=${format}`);
             if (!response.ok) throw new Error(`HTTP error ${response.status}`);
             
             const html = await response.text();
@@ -303,7 +303,7 @@ document.addEventListener('DOMContentLoaded', function () {
             alert('Lỗi: Không tìm thấy mã lệnh sản xuất.');
             return;
         }
-        const url = `/api/blendingratios/update_or_create/${pk}/`;
+        const url = `${CO_BASE}/api/blendingratios/update_or_create/${pk}/`;
         saveBtn.disabled = true;
         saveBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Đang lưu...`;
         try {
@@ -370,7 +370,7 @@ document.addEventListener('DOMContentLoaded', function () {
         productSearchInput.addEventListener('input', handleProductSearch);
         document.getElementById('back-btn').addEventListener('click', (e) => { 
             e.preventDefault(); 
-            window.location.href = '/blendingratios/'; 
+            window.location.href = CO_BASE + '/blendingratios/'; 
         });
         document.getElementById('print-btn').addEventListener('click', () => {
             callExportApi('pdf');
@@ -381,7 +381,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 alert('Không thể xác định mã lệnh sản xuất.');
                 return;
             }
-            const url = `/api/blendingratios/export/${pk}/?format=excel`;
+            const url = `${CO_BASE}/api/blendingratios/export/${pk}/?format=excel`;
             window.location.href = url;
         });
 

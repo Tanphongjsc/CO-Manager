@@ -90,7 +90,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (!productId) return;
         if (!dinhMucCache[productId]) {
             try {
-                const response = await fetch(`/api/orders/product-dinh-muc/?product_id=${productId}`, {
+                const response = await fetch(`${CO_BASE}/api/orders/product-dinh-muc/?product_id=${productId}`, {
                     headers: { 'X-CSRFToken': getCsrfToken() }
                 });
                 const data = await response.json();
@@ -201,7 +201,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const products = collectProducts(productList);
             if (products.length === 0) { alert('Vui lòng chọn ít nhất 1 sản phẩm!'); return; }
 
-            fetch('/orders/create/', {
+            fetch(CO_BASE + '/orders/create/', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCsrfToken() },
                 body: JSON.stringify({
@@ -232,7 +232,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
                 // Fetch order data for edit
                 try {
-                    const response = await fetch(`/api/orders/order-data-for-edit/?id_lenh_sx=${idLsx}`, {
+                    const response = await fetch(`${CO_BASE}/api/orders/order-data-for-edit/?id_lenh_sx=${idLsx}`, {
                         headers: { 'X-CSRFToken': getCsrfToken() }
                     });
                     const data = await response.json();
@@ -288,7 +288,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const products = collectProducts(editProductList);
             if (products.length === 0) { alert('Vui lòng chọn ít nhất 1 sản phẩm!'); return; }
 
-            fetch('/orders/update/', {
+            fetch(CO_BASE + '/orders/update/', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCsrfToken() },
                 body: JSON.stringify({
@@ -335,7 +335,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 const row = this.closest('tr');
 
                 if (confirm('Bạn có chắc chắn muốn xóa đơn hàng này? Toàn bộ chi tiết lệnh sản xuất cũng sẽ bị xóa.')) {
-                    fetch('/orders/delete/', {
+                    fetch(CO_BASE + '/orders/delete/', {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json',

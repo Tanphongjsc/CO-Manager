@@ -36,7 +36,7 @@ const fetchCtcCreateData = async (lenhSxId) => {
     if (!lenhSxId) return;
 
     try {
-        const response = await fetch('/api/get_data_for_ctc_create/', {
+        const response = await fetch(CO_BASE + '/api/get_data_for_ctc_create/', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCsrfToken() },
             body: JSON.stringify({ id_lenh_san_xuat: lenhSxId })
@@ -56,7 +56,7 @@ const fetchCtcCreateData = async (lenhSxId) => {
 const fetchCtcDetails = async (id) => {
     if (!id) return null;
     try {
-        const response = await fetch(`/ctc/${id}/`);
+        const response = await fetch(`${CO_BASE}/ctc/${id}/`);
         if (!response.ok) {
             alert(`Lỗi ${response.status}: Không thể lấy dữ liệu CTC (ID: ${id}).`);
             return null;

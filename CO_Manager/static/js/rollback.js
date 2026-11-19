@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Tạo URL có timestamp để tránh cache
             const timestamp = new Date().getTime();
-            const url = `/api/get_lenh_san_xuat_all/?ma_don_hang=${encodeURIComponent(this.value)}&_=${timestamp}`;
+            const url = `${CO_BASE}/api/get_lenh_san_xuat_all/?ma_don_hang=${encodeURIComponent(this.value)}&_=${timestamp}`;
             
             console.log('Gửi request đến URL:', url);
 
@@ -102,7 +102,7 @@ document.addEventListener('DOMContentLoaded', () => {
         productionSelect.innerHTML = '<option value="">--Chọn--</option>';
         
         // Redirect to the page without query parameters
-        window.location.href = '/rollback/';
+        window.location.href = CO_BASE + '/rollback/';
     });
 
     // Filter button
@@ -121,16 +121,16 @@ document.addEventListener('DOMContentLoaded', () => {
         
         // Redirect to the page with query parameters
         if (queryParams.length > 0) {
-            window.location.href = `/rollback/?${queryParams.join('&')}`;
+            window.location.href = `${CO_BASE}/rollback/?${queryParams.join('&')}`;
         } else {
-            window.location.href = '/rollback/';
+            window.location.href = CO_BASE + '/rollback/';
         }
     });
 
     // Create new button
     createNewBtn.addEventListener('click', function() {
         // Redirect to creation page
-        window.location.href = '/rollback/create/';
+        window.location.href = CO_BASE + '/rollback/create/';
     });
 
     // Pre-select dropdown values based on URL parameters
@@ -221,7 +221,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     this.textContent = 'Đang lưu...';
                     this.disabled = true;
 
-                    fetch(`/api/rollback/update/${id}/`, {
+                    fetch(`${CO_BASE}/api/rollback/update/${id}/`, {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json',
@@ -291,7 +291,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     this.disabled = true;
                     this.style.background = '#6c757d';
 
-                    fetch(`/api/rollback/delete/${id}/`, {
+                    fetch(`${CO_BASE}/api/rollback/delete/${id}/`, {
                         method: 'DELETE',
                         headers: {
                             'Content-Type': 'application/json',

@@ -105,7 +105,7 @@ document.addEventListener('DOMContentLoaded', function() {
             };
             
             // Gửi dữ liệu lên server bằng AJAX
-            fetch('/users/create/', {
+            fetch(CO_BASE + '/users/create/', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -155,7 +155,7 @@ document.addEventListener('DOMContentLoaded', function() {
             };
             
             // Gửi dữ liệu lên server bằng AJAX
-            fetch('/users/update/', {
+            fetch(CO_BASE + '/users/update/', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -286,7 +286,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 // Hiển thị hộp thoại xác nhận
                 if (confirm('Bạn có chắc chắn muốn xóa người dùng này?')) {
                     // Gửi yêu cầu xóa người dùng
-                    fetch('/users/delete/', {
+                    fetch(CO_BASE + '/users/delete/', {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json',

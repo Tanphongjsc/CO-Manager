@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
         showLoading();
         try {
             // Get production orders for the selected order
-            const response = await fetch(`/api/get_lenh_sx_by_don_hang_wo/${maDonHang}/`);
+            const response = await fetch(`${CO_BASE}/api/get_lenh_sx_by_don_hang_wo/${maDonHang}/`);
             const data = await response.json();
 
             if (data.status === 'success' && data.data && data.data.length > 0) {
@@ -77,7 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
         showLoading();
         try {
             // Get available purchase records for selected production order
-            const response = await fetch(`/api/get_purchase_records_by_lenh_sx_wo/${maLenhSx}/`);
+            const response = await fetch(`${CO_BASE}/api/get_purchase_records_by_lenh_sx_wo/${maLenhSx}/`);
             const data = await response.json();
             
             if (data.status === 'success' && data.purchase_records && data.purchase_records.length > 0) {
@@ -134,7 +134,7 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
             // Get the production order first
             const maLenhSx = maLenhSxSelect.value;
-            const response = await fetch(`/api/get_purchase_records_by_lenh_sx/${maLenhSx}/`);
+            const response = await fetch(`${CO_BASE}/api/get_purchase_records_by_lenh_sx/${maLenhSx}/`);
             const data = await response.json();
             
             if (data.status === 'success' && data.purchase_records) {
@@ -173,7 +173,7 @@ document.addEventListener('DOMContentLoaded', () => {
     async function loadPurchaseDetails(purchaseId) {
         showLoading();
         try {
-            const response = await fetch(`/api/wo/purchase_details/${purchaseId}/`);
+            const response = await fetch(`${CO_BASE}/api/wo/purchase_details/${purchaseId}/`);
             const data = await response.json();
             
             if (data.status === 'success' && data.details) {
@@ -343,7 +343,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         showLoading();
         try {
-            const response = await fetch('/wo/create/', {
+            const response = await fetch(CO_BASE + '/wo/create/', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -359,7 +359,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (data.data && data.data.redirect_url) {
                     window.location.href = data.data.redirect_url;
                 } else {
-                    window.location.href = '/wo/';
+                    window.location.href = CO_BASE + '/wo/';
                 }
             } else {
                 alert(data.message || 'Lỗi khi tạo bảng kê WO');
@@ -374,7 +374,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function handleCancel() {
         if (confirm('Bạn có chắc muốn hủy? Dữ liệu đã nhập sẽ bị mất.')) {
-            window.location.href = '/wo/';
+            window.location.href = CO_BASE + '/wo/';
         }
     }
     function parseVietnameseNumber(text) {

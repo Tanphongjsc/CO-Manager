@@ -25,12 +25,20 @@ load_dotenv()
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-d%&u_kf)k*3&m3u=)!^wnmp(v6eklhw&7(an6)v+nsx(@*d6ty'
+
+
+def _env_list(name, default):
+    return [item.strip() for item in os.getenv(name, default).split(',') if item.strip()]
+
+
+# Các giá trị mặc định giữ đúng cấu hình cũ, nên service Render cũ vẫn chạy như trước.
+# Khi chạy sau cổng Tân Phong, các biến này được đặt qua tiền tố CO_ (xem deploy/ của repo Manager).
+SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-d%&u_kf)k*3&m3u=)!^wnmp(v6eklhw&7(an6)v+nsx(@*d6ty')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.getenv('DEBUG', 'True').strip().lower() in ('1', 'true', 'yes', 'on')
 
-ALLOWED_HOSTS = ['*']
+ALLOWED_HOSTS = _env_list('ALLOWED_HOSTS', '*')
 
 
 # Application definition
@@ -127,7 +135,8 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
-STATIC_URL = 'static/'
+# Khi chạy sau cổng Tân Phong đặt STATIC_URL=/co/static/ (tuyệt đối, vì Django cache giá trị này).
+STATIC_URL = os.getenv('STATIC_URL', 'static/')
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 # Add the STATICFILES_DIRS setting to include the 'static' directory
 STATICFILES_DIRS = [
@@ -142,8 +151,10 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 CORS_ALLOW_ALL_ORIGINS = True  # Cho phép tất cả các nguồn gốc
 
 # Thêm domain Render vào trusted origins
-CSRF_TRUSTED_ORIGINS = [
-    'https://co-manager-c4cg.onrender.com',
-    'http://127.0.0.1:8000',  # Để giữ cho local development
-    'http://localhost:8000',
-]
+CSRF_TRUSTED_ORIGINS = _env_list(
+    'CSRF_TRUSTED_ORIGINS',
+    'https://co-manager-c4cg.onrender.com,http://127.0.0.1:8000,http://localhost:8000',
+)
+
+# Render (và nginx của cổng) chuyển HTTPS thành HTTP kèm header X-Forwarded-Proto.
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')

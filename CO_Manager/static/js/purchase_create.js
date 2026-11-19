@@ -81,7 +81,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         showLoading();
         try {
-            const response = await fetch(`/api/purchase/lenh_sx_by_don_hang/${maDonHang}/`);
+            const response = await fetch(`${CO_BASE}/api/purchase/lenh_sx_by_don_hang/${maDonHang}/`);
             const data = await response.json();
             
             if (data.status === 'success') {
@@ -109,7 +109,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         showLoading();
         try {
-            const response = await fetch(`/api/purchase/materials/${maLenhSx}/`);
+            const response = await fetch(`${CO_BASE}/api/purchase/materials/${maLenhSx}/`);
             const data = await response.json();
             
             if (data.status === 'success') {
@@ -301,7 +301,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     async function loadNguoiList() {
         try {
-            const response = await fetch('/api/nguoi/list/');
+            const response = await fetch(CO_BASE + '/api/nguoi/list/');
             const data = await response.json();
             
             if (data.status === 'success') {
@@ -352,7 +352,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         try {
-            const response = await fetch('/api/nguoi/add/', {
+            const response = await fetch(CO_BASE + '/api/nguoi/add/', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

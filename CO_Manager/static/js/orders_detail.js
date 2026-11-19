@@ -126,7 +126,7 @@ document.addEventListener('DOMContentLoaded', function() {
         exportPdfBtn.addEventListener('click', async function() {
             try {
                 const orderId = this.dataset.ordersId;
-                const response = await fetch(`/orders/${orderId}/export/?format=pdf`);
+                const response = await fetch(`${CO_BASE}/orders/${orderId}/export/?format=pdf`);
                 
                 if (!response.ok) throw new Error(`HTTP error ${response.status}`);
                 
@@ -159,12 +159,12 @@ document.addEventListener('DOMContentLoaded', function() {
                 this.disabled = true;
                 
                 const orderId = this.dataset.ordersId;
-                const response = await fetch(`/orders/${orderId}/export/?format=excel`);
+                const response = await fetch(`${CO_BASE}/orders/${orderId}/export/?format=excel`);
                 
                 if (!response.ok) throw new Error(`Lỗi server: ${response.status}`);
                 
                 // Thực hiện download
-                window.location.href = `/orders/${orderId}/export/?format=excel`;
+                window.location.href = `${CO_BASE}/orders/${orderId}/export/?format=excel`;
                 
                 // Khôi phục button
                 setTimeout(() => {

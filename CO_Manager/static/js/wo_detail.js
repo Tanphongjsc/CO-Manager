@@ -132,10 +132,10 @@ document.addEventListener('DOMContentLoaded', () => {
     function handleBack() {
         if (isEditMode) {
             if (confirm('Bạn đang trong chế độ chỉnh sửa. Bạn có muốn thoát không? Các thay đổi chưa lưu sẽ bị mất.')) {
-                window.location.href = '/wo/';
+                window.location.href = CO_BASE + '/wo/';
             }
         } else {
-            window.location.href = '/wo/';
+            window.location.href = CO_BASE + '/wo/';
         }
     }
 
@@ -146,7 +146,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Kiểm tra checkbox có hóa đơn - SỬA LOGIC KIỂM TRA
         if (coHoaDonCheckbox && coHoaDonCheckbox.checked) {
             // Nếu có hóa đơn, xuất bình thường (luồng cũ)
-            window.open(`/wo/${woId}/export/pdf/`, '_blank');
+            window.open(`${CO_BASE}/wo/${woId}/export/pdf/`, '_blank');
         } else {
             // Nếu không có hóa đơn, hiển thị popup chọn nguyên liệu (luồng mới)
             showMaterialSelectionPopup('pdf');
@@ -160,7 +160,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Kiểm tra checkbox có hóa đơn - SỬA LOGIC KIỂM TRA
         if (coHoaDonCheckbox && coHoaDonCheckbox.checked) {
             // Nếu có hóa đơn, xuất bình thường (luồng cũ)
-            window.open(`/wo/${woId}/export/word/`, '_blank');
+            window.open(`${CO_BASE}/wo/${woId}/export/word/`, '_blank');
         } else {
             // Nếu không có hóa đơn, hiển thị popup chọn nguyên liệu (luồng mới)
             showMaterialSelectionPopup('word');
@@ -173,7 +173,7 @@ document.addEventListener('DOMContentLoaded', () => {
         
         try {
             showLoading();
-            const response = await fetch(`/wo/${woId}/get-similar-materials/`, {
+            const response = await fetch(`${CO_BASE}/wo/${woId}/get-similar-materials/`, {
                 method: 'GET',
                 headers: {
                     'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
@@ -279,7 +279,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         showLoading();
         try {
-            const response = await fetch(`/wo/${woId}/`, {
+            const response = await fetch(`${CO_BASE}/wo/${woId}/`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -457,7 +457,7 @@ document.addEventListener('DOMContentLoaded', () => {
             
             if (exportType === 'pdf') {
                 // XỬ LÝ PDF BẰNG AJAX (GIỐNG wo_export_pdf)
-                const response = await fetch('/wo/export-multiple/', {
+                const response = await fetch(CO_BASE + '/wo/export-multiple/', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -484,7 +484,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             } else {
                 // XỬ LÝ WORD BẰNG DOWNLOAD FILE (GIỮ NGUYÊN)
-                const response = await fetch('/wo/export-multiple/', {
+                const response = await fetch(CO_BASE + '/wo/export-multiple/', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',

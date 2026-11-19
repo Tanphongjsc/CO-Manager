@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Load data if in edit mode
     if (mode === 'edit' && productId) {
-        fetch(`/api/products/detail/${productId}/`)
+        fetch(`${CO_BASE}/api/products/detail/${productId}/`)
             .then(res => res.json())
             .then(data => {
                 if (data.success) {
@@ -153,7 +153,7 @@ document.addEventListener('DOMContentLoaded', function() {
         modal.style.display = 'block';
         
         if (fullVattuList.length === 0) {
-            fetch('/api/products/vattu-list/')
+            fetch(CO_BASE + '/api/products/vattu-list/')
                 .then(res => res.json())
                 .then(data => {
                     if (data.success) {
@@ -304,7 +304,7 @@ document.addEventListener('DOMContentLoaded', function() {
             materials: materialsData
         };
 
-        const targetUrl = mode === 'edit' ? '/products/update/' : '/api/products/create/';
+        const targetUrl = mode === 'edit' ? CO_BASE + '/products/update/' : CO_BASE + '/api/products/create/';
 
         const saveBtn = document.getElementById('save-product-btn');
         saveBtn.disabled = true;
@@ -322,7 +322,7 @@ document.addEventListener('DOMContentLoaded', function() {
         .then(data => {
             if (data.success) {
                 alert(data.message);
-                window.location.href = '/products/';
+                window.location.href = CO_BASE + '/products/';
             } else {
                 alert('Lỗi: ' + data.message);
                 saveBtn.disabled = false;

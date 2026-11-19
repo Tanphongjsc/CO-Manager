@@ -89,7 +89,7 @@ $(document).ready(function() {
         modalSpinner.style.display = 'flex';
         saveAppendixBtn.disabled = true;
 
-        fetch(`/api/phu_luc_x/get_purchase_data_for_create/?id_lenh_san_xuat=${selectedLsxId}`)
+        fetch(`${CO_BASE}/api/phu_luc_x/get_purchase_data_for_create/?id_lenh_san_xuat=${selectedLsxId}`)
             .then(response => {
                 if (!response.ok) throw new Error(`Lỗi mạng: ${response.statusText}`);
                 return response.json();
@@ -150,7 +150,7 @@ $(document).ready(function() {
             };
         });
 
-        fetch('/api/phu_luc_x/create/', {
+        fetch(CO_BASE + '/api/phu_luc_x/create/', {
             method: 'POST',
             headers: {'Content-Type': 'application/json', 'X-CSRFToken': getCsrfToken()},
             body: JSON.stringify(itemsToSave)
@@ -212,7 +212,7 @@ $(document).ready(function() {
         // --- Xử lý nút XÓA ---
         if (target.hasClass('delete-btn')) {
             if (confirm(`Bạn có chắc chắn muốn xóa bản ghi có ID ${id} không?`)) {
-                fetch(`/api/phu_luc_x/delete/${id}/`, {
+                fetch(`${CO_BASE}/api/phu_luc_x/delete/${id}/`, {
                     method: 'POST',
                     headers: { 'X-CSRFToken': getCsrfToken() }
                 })
@@ -243,7 +243,7 @@ $(document).ready(function() {
             try {
                 this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Đang xuất...';
                 this.disabled = true;
-                const url = `/api/phu_luc_x/export/${currentId}/?format=word`;
+                const url = `${CO_BASE}/api/phu_luc_x/export/${currentId}/?format=word`;
                 const response = await fetch(url);
                 if (!response.ok) throw new Error(`Lỗi server: ${response.status}`);
                 window.location.href = url;
@@ -265,7 +265,7 @@ $(document).ready(function() {
             const currentId = $(viewModal).data('current-id');
             if (!currentId) return;
             try {
-                const url = `/api/phu_luc_x/export/${currentId}/?format=pdf`;
+                const url = `${CO_BASE}/api/phu_luc_x/export/${currentId}/?format=pdf`;
                 const response = await fetch(url);
                 if (!response.ok) throw new Error(`Lỗi HTTP: ${response.status}`);
                 const html = await response.text();
@@ -295,7 +295,7 @@ $(document).ready(function() {
             ghi_chu: $('#edit-ghi-chu').val()
         };
 
-        fetch(`/api/phu_luc_x/update/${id}/`, {
+        fetch(`${CO_BASE}/api/phu_luc_x/update/${id}/`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

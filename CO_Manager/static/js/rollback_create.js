@@ -26,7 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Loading + bỏ cache bằng timestamp
         productionSelect.innerHTML = '<option value="">Đang tải...</option>';
         const timestamp = new Date().getTime();
-        const url = `/api/get_lenh_san_xuat/?ma_don_hang=${encodeURIComponent(selectedOrder)}&_=${timestamp}`;
+        const url = `${CO_BASE}/api/get_lenh_san_xuat/?ma_don_hang=${encodeURIComponent(selectedOrder)}&_=${timestamp}`;
 
         console.log('Gửi yêu cầu lấy lệnh sản xuất:', url);
 
@@ -74,7 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!maLenhSX) return;
 
         // BƯỚC 1: Kiểm tra xem lệnh này đã có bảng kê chưa
-        fetch(`/api/check_rollback_exist/?ma_lenh_sx=${maLenhSX}`)
+        fetch(`${CO_BASE}/api/check_rollback_exist/?ma_lenh_sx=${maLenhSX}`)
             .then(response => {
                 if (!response.ok) throw new Error(`Lỗi: ${response.status}`);
                 return response.json();
@@ -87,7 +87,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
 
                 // BƯỚC 2: Nếu không tồn tại, load chi tiết nguyên liệu
-                fetch(`/api/get_lenh_san_xuat_detail/?ma_lenh_sx=${maLenhSX}`)
+                fetch(`${CO_BASE}/api/get_lenh_san_xuat_detail/?ma_lenh_sx=${maLenhSX}`)
                     .then(response => {
                         if (!response.ok) throw new Error(`Lỗi: ${response.status}`);
                         return response.json();

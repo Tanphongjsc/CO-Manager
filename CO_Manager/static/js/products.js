@@ -59,7 +59,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 const row = this.closest('tr');
                 
                 if (confirm('Bạn có chắc chắn muốn xóa sản phẩm này?')) {
-                    fetch('/products/delete/', {
+                    fetch(CO_BASE + '/products/delete/', {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json',
@@ -109,7 +109,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function loadNhomVthh() {
-        fetch('/api/nhom-vthh/list/')
+        fetch(CO_BASE + '/api/nhom-vthh/list/')
             .then(res => res.json())
             .then(data => {
                 if (data.success) {
@@ -155,7 +155,7 @@ document.addEventListener('DOMContentLoaded', function() {
             btn.addEventListener('click', function() {
                 const id = this.getAttribute('data-id');
                 if (confirm('Bạn có chắc chắn muốn xóa nhóm này?')) {
-                    fetch(`/api/nhom-vthh/delete/${id}/`, {
+                    fetch(`${CO_BASE}/api/nhom-vthh/delete/${id}/`, {
                         method: 'POST',
                         headers: {'X-CSRFToken': getCsrfToken()}
                     })
@@ -179,7 +179,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const ma_nhom = document.getElementById('nhom-vthh-ma').value;
             const ten_nhom = document.getElementById('nhom-vthh-ten').value;
             
-            const url = id ? `/api/nhom-vthh/update/${id}/` : '/api/nhom-vthh/create/';
+            const url = id ? `${CO_BASE}/api/nhom-vthh/update/${id}/` : CO_BASE + '/api/nhom-vthh/create/';
             
             fetch(url, {
                 method: 'POST',

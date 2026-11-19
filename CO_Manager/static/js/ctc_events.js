@@ -28,7 +28,7 @@ const handleMainTableActions = async (e) => {
     if (button.classList.contains('delete-btn')) {
         if (!confirm(`Bạn chắc chắn muốn xóa CTC ID: ${ctcId}?`)) return;
         try {
-            const response = await fetch(`/api/ctc/${ctcId}/delete/`, {
+            const response = await fetch(`${CO_BASE}/api/ctc/${ctcId}/delete/`, {
                 method: 'DELETE',
                 headers: { 'X-CSRFToken': getCsrfToken() }
             });
@@ -93,7 +93,7 @@ const handleSave = async (e) => {
     };
 
     try {
-        const url = currentCtcId ? `/api/ctc/${currentCtcId}/update/` : '/api/ctc/create/';
+        const url = currentCtcId ? `${CO_BASE}/api/ctc/${currentCtcId}/update/` : CO_BASE + '/api/ctc/create/';
         const method = currentCtcId ? 'PUT' : 'POST';
         const response = await fetch(url, {
             method,
@@ -156,7 +156,7 @@ const handleExport = async (button, format) => {
     try {
         const ctcId = button.dataset.id;
         if (!ctcId) throw new Error(`Không tìm thấy ID CTC để xuất ${format}.`);
-        const exportUrl = `/ctc/${ctcId}/export/?format=${format}`;
+        const exportUrl = `${CO_BASE}/ctc/${ctcId}/export/?format=${format}`;
         const response = await fetch(exportUrl);
         if (!response.ok) throw new Error(`Lỗi server ${response.status}`);
         if (format === 'pdf') {

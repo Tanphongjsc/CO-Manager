@@ -263,7 +263,7 @@ document.addEventListener('DOMContentLoaded', function () {
         saveBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Đang lưu...`;
 
         const pk = dataStore.id_lenh_san_xuat;
-        const url = `/api/blendingratios/update_or_create/${pk}/`;
+        const url = `${CO_BASE}/api/blendingratios/update_or_create/${pk}/`;
         
         try {
             const response = await fetch(url, {
@@ -275,7 +275,7 @@ document.addEventListener('DOMContentLoaded', function () {
             if (!response.ok) throw new Error(result.detail || 'Lỗi không xác định từ server.');
             
             alert('Lưu thành công! Đang chuyển hướng về trang danh sách...');
-            window.location.href = "/blendingratios/";
+            window.location.href = CO_BASE + "/blendingratios/";
         } catch (error) {
             alert(`Lỗi khi lưu: ${error.message}`);
             saveBtn.disabled = false;
@@ -292,7 +292,7 @@ document.addEventListener('DOMContentLoaded', function () {
         highlightedIndex = null; // Reset highlight khi chọn LSX mới
 
         try {
-            const response = await fetch(`/api/blendingratios/get_order_data_for_create/?lsx_id=${lsxId}`);
+            const response = await fetch(`${CO_BASE}/api/blendingratios/get_order_data_for_create/?lsx_id=${lsxId}`);
             const result = await response.json();
 
             if (!result.success) {

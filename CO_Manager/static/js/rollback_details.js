@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const recordId = document.querySelector('#record-id')?.value;
             if (!recordId) return alert('Không tìm thấy mã bảng kê.');
 
-            fetch(`/rollback/${recordId}/export/pdf/`)
+            fetch(`${CO_BASE}/rollback/${recordId}/export/pdf/`)
                 .then(res => res.text())
                 .then(html => {
                     const newWin = window.open('', '_blank');

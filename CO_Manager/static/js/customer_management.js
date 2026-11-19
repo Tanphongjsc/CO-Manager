@@ -77,7 +77,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 fax: document.getElementById('add-customer-fax').value
             };
 
-            fetch('/customers/create/', {
+            fetch(CO_BASE + '/customers/create/', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -119,7 +119,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 fax: document.getElementById('edit-customer-fax').value
             };
 
-            fetch('/customers/update/', {
+            fetch(CO_BASE + '/customers/update/', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -233,7 +233,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 const row = this.closest('tr');
 
                 if (confirm('Bạn có chắc chắn muốn xóa khách hàng này?')) {
-                    fetch('/customers/delete/', {
+                    fetch(CO_BASE + '/customers/delete/', {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json',

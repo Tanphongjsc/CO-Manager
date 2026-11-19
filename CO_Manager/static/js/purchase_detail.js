@@ -77,9 +77,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (hasInvoice) {
             // Xuất file form có hóa đơn (giữ nguyên logic cũ)
             if (type === 'excel') {
-                window.open(`/purchase/${recordId}/export-excel/`, '_blank');
+                window.open(`${CO_BASE}/purchase/${recordId}/export-excel/`, '_blank');
             } else {
-                window.open(`/purchase/${recordId}/export-pdf/`, '_blank');
+                window.open(`${CO_BASE}/purchase/${recordId}/export-pdf/`, '_blank');
             }
         } else {
             // Hiển thị modal để chọn nguyên liệu không có hóa đơn
@@ -106,7 +106,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             
             // Load danh sách nguyên liệu không có hóa đơn theo lệnh sản xuất
-            const response = await fetch(`/api/purchase/non-invoice-materials/?ma_lenh_sx=${maLenhSx}`);
+            const response = await fetch(`${CO_BASE}/api/purchase/non-invoice-materials/?ma_lenh_sx=${maLenhSx}`);
             const data = await response.json();
             
             if (data.status === 'success') {
@@ -181,7 +181,7 @@ document.addEventListener('DOMContentLoaded', () => {
     
     async function loadNguoiMuaList() {
         try {
-            const response = await fetch('/api/nguoi/list/');
+            const response = await fetch(CO_BASE + '/api/nguoi/list/');
             const data = await response.json();
             
             if (data.status === 'success') {
@@ -262,7 +262,7 @@ document.addEventListener('DOMContentLoaded', () => {
             formData.append('csrfmiddlewaretoken', document.querySelector('[name=csrfmiddlewaretoken]').value);
             
             try {
-                const response = await fetch('/purchase/export-non-invoice/', {
+                const response = await fetch(CO_BASE + '/purchase/export-non-invoice/', {
                     method: 'POST',
                     body: formData
                 });
@@ -287,7 +287,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Xử lý Excel bằng form submit
             const form = document.createElement('form');
             form.method = 'POST';
-            form.action = '/purchase/export-non-invoice/';
+            form.action = CO_BASE + '/purchase/export-non-invoice/';
             form.style.display = 'none';
             
             // Thêm CSRF token
@@ -327,7 +327,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     async function loadNguoiList() {
         try {
-            const response = await fetch('/api/nguoi/list/');
+            const response = await fetch(CO_BASE + '/api/nguoi/list/');
             const data = await response.json();
             
             if (data.status === 'success') {
@@ -955,7 +955,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         try {
-            const response = await fetch('/api/nguoi/add/', {
+            const response = await fetch(CO_BASE + '/api/nguoi/add/', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
