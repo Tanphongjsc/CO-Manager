@@ -3,12 +3,8 @@
 
 {% block title %}Bảng kê thu mua từ dân{% endblock %}
 
-{% block css %}
-<link rel="stylesheet" href="{% static 'css/purchase.css' %}">
-{% endblock %}
-
 {% block content %}
-<div class="page-header">BẢNG KÊ THU MUA TỪ DÂN</div>
+<div class="page-header">Bảng kê thu mua từ dân</div>
 
 <div class="filter-section">
     <div class="filter-title">Tìm kiếm và lọc</div>
@@ -34,9 +30,9 @@
             </div>
         </div>
         <div class="button-group">
-            <button type="button" id="btnClearFilter" class="btn btn-primary">Xóa lọc</button>
-            <button type="button" id="btnFilter" class="btn btn-danger">Lọc</button>
-            <a href="#" id="btnCreateNew" class="btn btn-success">Tạo mới</a>
+            <button type="button" id="btnClearFilter" class="btn btn-secondary">Xóa lọc</button>
+            <button type="button" id="btnFilter" class="btn btn-secondary">Lọc</button>
+            <a href="#" id="btnCreateNew" class="btn btn-primary">Tạo mới</a>
         </div>
     </form>
 </div>
@@ -54,7 +50,7 @@
                         <th>Tỷ lệ thu hồi</th>
                         <th>Số lượng sản xuất tối thiểu</th>
                         <th>Thời gian thu mua</th>
-                        <th>Thao tác</th>
+                        <th class="col-actions">Thao tác</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -69,12 +65,12 @@
                             <td>
                                 <a href="{% url 'purchase_detail' record.id_bang_ke_thu_mua_tu_dan %}" 
                                 class="btn btn-primary btn-sm view-btn" 
-                                title="Xem chi tiết">XEM</a>
+                                title="Xem chi tiết">Xem</a>
 
                                 <button class="btn btn-danger btn-sm btn-delete" 
                                         data-id="{{ record.id_bang_ke_thu_mua_tu_dan }}" 
                                         data-name="{{ record.ten_nguyen_lieu }}"
-                                        title="Xóa">XÓA</button>
+                                        title="Xóa">Xóa</button>
                             </td>
                         </tr>
                     {% endfor %}
@@ -88,5 +84,5 @@
 {% endblock %}
 
 {% block javascript %}
-<script src="{% static 'js/purchase.js' %}"></script>
+<script src="{% static 'js/purchase.js' %}?v=2.2"></script>
 {% endblock %}

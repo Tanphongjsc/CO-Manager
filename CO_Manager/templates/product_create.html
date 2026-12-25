@@ -6,19 +6,17 @@
 {% endblock %}
 
 {% block css %}
-<link rel="stylesheet" href="{% static 'css/purchase_create.css' %}">
-<link rel="stylesheet" href="{% static 'css/products.css' %}">
-<link rel="stylesheet" href="{% static 'css/product_form.css' %}">
+<link rel="stylesheet" href="{% static 'css/product_form.css' %}?v=2.1">
 {% endblock %}
 
 {% block content %}
 <div id="product-form-container">
     <div class="page-header">
-        {% if mode == 'edit' %}SỬA SẢN PHẨM{% else %}TẠO MỚI SẢN PHẨM{% endif %}
+        {% if mode == 'edit' %}Sửa sản phẩm{% else %}Tạo mới sản phẩm{% endif %}
     </div>
 
     <div class="form-section">
-        <h3 class="section-title">THÔNG TIN SẢN PHẨM</h3>
+        <h3 class="section-title">Thông tin sản phẩm</h3>
         <form id="product-form">
             <input type="hidden" id="form-mode" value="{{ mode }}">
             {% if mode == 'edit' %}
@@ -108,14 +106,14 @@
     </div>
 
     <div class="table-section mt-4">
-        <div class="table-header" style="justify-content: space-between; flex-wrap: wrap; gap: 10px;">
-            <h3>ĐỊNH MỨC NGUYÊN VẬT LIỆU</h3>
-            <div style="display: flex; gap: 15px; align-items: center; flex-wrap: wrap;">
-                <div class="bom-summary-top" style="margin: 0;">
-                    <span class="summary-badge" style="background: rgba(255,255,255,0.2); color: white; border: 1px solid rgba(255,255,255,0.5);">Tổng TL Net: <strong id="top-total-net">0</strong></span>
-                    <span class="summary-badge" style="background: rgba(255,255,255,0.2); color: white; border: 1px solid rgba(255,255,255,0.5);">Tổng TL Gross: <strong id="top-total-gross">0</strong></span>
+        <div class="table-header">
+            <h3>Định mức nguyên vật liệu</h3>
+            <div class="bom-toolbar">
+                <div class="bom-summary-top">
+                    <span class="summary-badge">Tổng TL Net: <strong id="top-total-net">0</strong></span>
+                    <span class="summary-badge">Tổng TL Gross: <strong id="top-total-gross">0</strong></span>
                 </div>
-                <button type="button" class="btn btn-success" id="add-bom-row-btn" style="margin: 0;">
+                <button type="button" class="btn btn-outline-primary" id="add-bom-row-btn">
                     <i class="fas fa-plus"></i> Thêm dòng
                 </button>
             </div>
@@ -126,9 +124,9 @@
                 <thead>
                     <tr>
                         <th style="width: 50px;">STT</th>
-                        <th style="width: 150px;">Mã NVL</th>
+                        <th style="width: 165px;">Mã NVL</th>
                         <th>Tên NVL</th>
-                        <th style="width: 120px;">Loại SP</th>
+                        <th style="width: 155px;">Loại SP</th>
                         <th style="width: 80px;">ĐVT</th>
                         <th style="width: 100px;">Số lượng</th>
                         <th style="width: 100px;">Trọng lượng</th>

@@ -5,8 +5,7 @@
 
 {% block css %}
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css">
-{# File CSS riêng cho trang này, chúng ta sẽ tạo nó ở bước 2 #}
-<link rel="stylesheet" href="{% static 'css/blending_ratios_create.css' %}">
+<link rel="stylesheet" href="{% static 'css/blending_ratio_detail.css' %}?v=2.1">
 {% endblock %}
 
 {% block content %}
@@ -98,5 +97,5 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
 <script id="products-data" type="application/json">{{ products_json|safe }}</script>
-<script src="{% static 'js/blending_ratios_create.js' %}"></script>
+<script src="{% static 'js/blending_ratios_create.js' %}?v=2.2"></script>
 {% endblock %}

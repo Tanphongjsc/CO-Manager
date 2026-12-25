@@ -4,7 +4,7 @@
 {% block title %}Tổng quan - Hệ thống quản lý{% endblock %}
 
 {% block css %}
-    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}?v=2.1">
 {% endblock %}
 
 {% block content %}
@@ -95,7 +95,7 @@
         </div>
 
         <div class="workflow-container">
-            <button id="workflow-toggle" class="btn btn-primary">Hiển thị luồng công việc</button>
+            <button id="workflow-toggle" class="btn btn-secondary">Hiển thị luồng công việc</button>
             <div id="workflow" class="workflow" style="display: none;">
                 <h3>Luồng công việc</h3>
                 <div class="workflow-steps">

@@ -2,14 +2,15 @@
 {% load static %}
 
 {% block css %}
-<link rel="stylesheet" href="{% static 'css/rollback_create.css' %}">
+<link rel="stylesheet" href="{% static 'css/rollback.css' %}?v=2.2">
 {% endblock %}
 
 {% block content %}
-<h2>TẠO MỚI BẢNG KÊ TRỪ LÙI NGUYÊN LIỆU</h2>
+<h2 class="module-title">Tạo mới bảng kê trừ lùi nguyên liệu</h2>
 
 <form method="post" id="rollbackForm">
     {% csrf_token %}
+    <div class="form-section form-grid">
     <div class="form-group">
         <label for="ma_don_hang">Mã đơn hàng:</label>
         <select id="ma_don_hang" name="ma_don_hang">
@@ -27,10 +28,11 @@
             <!-- Các lệnh sản xuất sẽ được JS thêm sau -->
         </select>
     </div>
+    </div>
 
     <!-- Bảng dữ liệu nguyên liệu -->
-    <div class="table-container">
-        <table id="nguyenLieuTable">
+    <div class="table-container table-section">
+        <table id="nguyenLieuTable" style="min-width: 1500px;">
             <thead>
                 <tr>
                     <th>Mã lệnh sản xuất</th>

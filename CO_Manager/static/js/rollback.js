@@ -281,11 +281,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // XỬ LÝ NÚT XÓA
     function initDeleteButtons() {
         document.querySelectorAll('.btn-delete').forEach(button => {
-            button.addEventListener('click', function() {
+            button.addEventListener('click', async function() {
                 const id = this.dataset.id;
                 const tenNguyenLieu = this.dataset.name;
                 
-                if (confirm(`Bạn có chắc chắn muốn xóa bảng kê "${tenNguyenLieu}"?`)) {
+                if (await coConfirm(`Bạn có chắc chắn muốn xóa bảng kê "${tenNguyenLieu}"?`)) {
                     // Disable button và hiển thị loading
                     this.textContent = 'Đang xóa...';
                     this.disabled = true;

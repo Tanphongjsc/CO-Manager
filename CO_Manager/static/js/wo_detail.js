@@ -129,9 +129,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (exportWordBtn) exportWordBtn.disabled = editMode;
     }
 
-    function handleBack() {
+    async function handleBack() {
         if (isEditMode) {
-            if (confirm('Bạn đang trong chế độ chỉnh sửa. Bạn có muốn thoát không? Các thay đổi chưa lưu sẽ bị mất.')) {
+            if (await coConfirm('Bạn đang trong chế độ chỉnh sửa. Bạn có muốn thoát không? Các thay đổi chưa lưu sẽ bị mất.')) {
                 window.location.href = CO_BASE + '/wo/';
             }
         } else {
@@ -306,8 +306,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    function handleCancelEdit() {
-        if (confirm('Bạn có chắc muốn hủy chỉnh sửa? Các thay đổi sẽ không được lưu.')) {
+    async function handleCancelEdit() {
+        if (await coConfirm('Bạn có chắc muốn hủy chỉnh sửa? Các thay đổi sẽ không được lưu.')) {
             // Restore original values
             tenNguyenLieuInput.value = originalValues.ten_nguyen_lieu;
             donViTinhInput.value = originalValues.don_vi_tinh;

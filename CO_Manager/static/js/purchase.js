@@ -105,11 +105,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function initDeleteButtons() {
         document.querySelectorAll('.btn-delete').forEach(button => {
-            button.addEventListener('click', function () {
+            button.addEventListener('click', async function () {
                 const id = this.dataset.id;
                 const name = this.dataset.name;
 
-                if (confirm(`Bạn có chắc chắn muốn xóa bảng kê "${name}"?`)) {
+                if (await coConfirm(`Bạn có chắc chắn muốn xóa bảng kê "${name}"?`)) {
                     this.textContent = 'Đang xóa...';
                     this.disabled = true;
                     this.style.backgroundColor = '#6c757d';

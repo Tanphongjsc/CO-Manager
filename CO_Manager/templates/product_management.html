@@ -4,30 +4,25 @@
 {% block title %}Quản lý Sản phẩm - Danh sách{% endblock %}
 
 {% block css %}
-<link rel="stylesheet" href="{% static 'css/purchase.css' %}">
-<link rel="stylesheet" href="{% static 'css/products.css' %}">
-<link rel="stylesheet" href="{% static 'css/product_form.css' %}">
+<link rel="stylesheet" href="{% static 'css/product_form.css' %}?v=2.1">
 {% endblock %}
 
 {% block content %}
 <div id="product-management">
-  <div class="page-header">QUẢN LÝ SẢN PHẨM</div>
+  <h2 class="module-title">Quản lý Sản phẩm</h2>
 
-  <div class="filter-section">
-      <div class="filter-title">Tìm kiếm và Hành động</div>
-      <div class="filter-form" style="display: flex; justify-content: space-between; align-items: center; width: 100%; grid-template-columns: 1fr auto;">
-          <div class="search-container" style="display: flex; gap: 10px; align-items: center; max-width: 400px; width: 100%;">
-              <input type="text" id="product-search-input" class="form-control" style="width: 100%;" placeholder="Tìm kiếm sản phẩm...">
-              <button id="product-search-btn" class="btn btn-primary" style="margin-top: 0; white-space: nowrap;">Tìm kiếm</button>
-          </div>
-          <div class="button-group" style="margin-top: 0;">
-              <button id="manage-nhom-vthh-btn" class="btn btn-info">
-                  <i class="fas fa-tags"></i> Quản lý Nhóm VTHH
-              </button>
-              <a href="{% url 'product_create_page' %}" class="btn btn-success">
-                  <i class="fas fa-plus"></i> Thêm mới
-              </a>
-          </div>
+  <div class="actions-bar">
+      <div class="search-container">
+          <input type="text" id="product-search-input" class="form-control" placeholder="Tìm kiếm sản phẩm...">
+          <button id="product-search-btn" class="btn btn-secondary">Tìm kiếm</button>
+      </div>
+      <div class="button-group">
+          <button id="manage-nhom-vthh-btn" class="btn btn-info">
+              <i class="fas fa-tags"></i> Quản lý Nhóm VTHH
+          </button>
+          <a href="{% url 'product_create_page' %}" class="btn btn-success">
+              <i class="fas fa-plus"></i> Thêm mới
+          </a>
       </div>
   </div>
 
@@ -44,7 +39,7 @@
           <th>Loại SP</th>
           <th>Tỉ lệ thu hồi</th>
           <th>Ghi chú</th>
-          <th>Hành động</th>
+          <th class="col-actions">Hành động</th>
         </tr>
       </thead>
       <tbody>
@@ -129,5 +124,5 @@
 {% endblock %}
 
 {% block javascript %}
-<script src="{% static 'js/products.js' %}"></script>
+<script src="{% static 'js/products.js' %}?v=2.2"></script>
 {% endblock %}

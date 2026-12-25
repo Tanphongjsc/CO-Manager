@@ -180,7 +180,7 @@ $(document).ready(function() {
     });
 
     // === SỬ DỤNG EVENT DELEGATION CHO CÁC NÚT THAO TÁC ===
-    $(mainTableBody).on('click', '.btn', function(e) {
+    $(mainTableBody).on('click', '.btn', async function(e) {
         const target = $(e.currentTarget);
         const id = target.data('id');
         const row = target.closest('tr');
@@ -211,7 +211,7 @@ $(document).ready(function() {
         
         // --- Xử lý nút XÓA ---
         if (target.hasClass('delete-btn')) {
-            if (confirm(`Bạn có chắc chắn muốn xóa bản ghi có ID ${id} không?`)) {
+            if (await coConfirm(`Bạn có chắc chắn muốn xóa bản ghi có ID ${id} không?`)) {
                 fetch(`${CO_BASE}/api/phu_luc_x/delete/${id}/`, {
                     method: 'POST',
                     headers: { 'X-CSRFToken': getCsrfToken() }

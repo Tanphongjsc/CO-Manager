@@ -5,19 +5,21 @@
 {% block title %}Chi tiết Đơn hàng{% endblock %}
 
 {% block css %}
-<link rel="stylesheet" href="{% static 'css/orders.css' %}">
+<link rel="stylesheet" href="{% static 'css/orders.css' %}?v=2.1">
 {% endblock %}
 
 {% block content %}
 <div class="module-content">
+  <div class="page-header">
   <h2 class="module-title">Chi tiết Đơn hàng #{{ orders.0.id_lenh_san_xuat.id_lenh_san_xuat }}</h2>
 
-  <div class="form-actions">
+  <div class="header-actions">
     <button onclick="window.history.back()" class="btn btn-secondary">
       <i class="fas fa-arrow-left"></i>Quay lại
     </button>
-    <button id="export-pdf" class="btn btn-primary" data-orders-id="{{orders.0.id_lenh_san_xuat.id_lenh_san_xuat}}">Xuất PDF</button>
-    <button id="export-excel" class="btn btn-primary" data-orders-id="{{orders.0.id_lenh_san_xuat.id_lenh_san_xuat}}">Xuất Excel</button>
+    <button id="export-pdf" class="btn btn-secondary" data-orders-id="{{orders.0.id_lenh_san_xuat.id_lenh_san_xuat}}">Xuất PDF</button>
+    <button id="export-excel" class="btn btn-secondary" data-orders-id="{{orders.0.id_lenh_san_xuat.id_lenh_san_xuat}}">Xuất Excel</button>
+  </div>
   </div>
 
   <div class="table-container">
@@ -29,7 +31,7 @@
           <th>HS Code</th>
           <th>Số lượng</th>
           <th>Đơn vị tính</th>
-          <th>Thao tác</th>
+          <th class="col-actions">Thao tác</th>
         </tr>
       </thead>
       <tbody>
@@ -96,6 +98,7 @@
             
             <div class="detail-section">
                 <h4>Định mức NVL cho sản phẩm</h4>
+                <div class="table-container">
                 <table class="material-table">
                     <thead>
                         <tr>
@@ -108,6 +111,7 @@
                         <!-- Material rows will be inserted here by JavaScript -->
                     </tbody>
                 </table>
+                </div>
             </div>
         </div>
     </div>

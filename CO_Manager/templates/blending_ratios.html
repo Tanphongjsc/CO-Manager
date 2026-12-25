@@ -3,10 +3,6 @@
 
 {% block title %}Quản lý Tỉ lệ phối trộn{% endblock %}
 
-{% block css %}
-<link rel="stylesheet" href="{% static 'css/blending_ratios.css' %}">
-{% endblock %}
-
 {% block content %}
 <div id="blending-ratio-management" class="module-content">
     <h2 class="module-title">Quản lý Tỉ lệ phối trộn</h2>
@@ -14,7 +10,7 @@
     <div class="actions-bar">
         <div class="search-container">
             <input type="text" id="ratio-search-input" class="form-control" placeholder="Tìm kiếm theo mã đơn hàng, mã sản xuất...">
-            <button id="ratio-search-btn" class="btn btn-primary">Tìm kiếm</button>
+            <button id="ratio-search-btn" class="btn btn-secondary">Tìm kiếm</button>
         </div>
         <a href="{% url 'blending_ratios_create' %}" id="add-new-ratio-btn" class="btn btn-success">
             <i class="fas fa-plus"></i>
@@ -49,7 +45,7 @@
                 <th>Mã sản xuất</th>
                 <th>Tổng số lượng sản phẩm</th>
                 <th>Tổng trọng lượng (kg)</th>
-                <th>Thao tác</th>
+                <th class="col-actions">Thao tác</th>
             </tr>
         </thead>
         <tbody>
@@ -87,5 +83,5 @@
 {% endblock %}
 
 {% block javascript %}
-<script src="{% static 'js/blending_ratios.js' %}"></script>
+<script src="{% static 'js/blending_ratios.js' %}?v=2.2"></script>
 {% endblock %}

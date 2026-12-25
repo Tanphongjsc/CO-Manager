@@ -278,13 +278,13 @@ document.addEventListener('DOMContentLoaded', function() {
     // Xử lý nút xóa người dùng
     if (deleteButtons) {
         deleteButtons.forEach(button => {
-            button.addEventListener('click', function(e) {
+            button.addEventListener('click', async function(e) {
                 e.preventDefault();
                 const userId = this.getAttribute('data-id');
                 const row = this.closest('tr');
                 
                 // Hiển thị hộp thoại xác nhận
-                if (confirm('Bạn có chắc chắn muốn xóa người dùng này?')) {
+                if (await coConfirm('Bạn có chắc chắn muốn xóa người dùng này?')) {
                     // Gửi yêu cầu xóa người dùng
                     fetch(CO_BASE + '/users/delete/', {
                         method: 'POST',

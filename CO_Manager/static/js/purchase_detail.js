@@ -736,8 +736,8 @@ document.addEventListener('DOMContentLoaded', () => {
         rowCounter = counter;
     }
 
-    function handleCancelEdit() {
-        if (confirm('Bạn có chắc muốn hủy các thay đổi? Dữ liệu đã chỉnh sửa sẽ bị mất.')) {
+    async function handleCancelEdit() {
+        if (await coConfirm('Bạn có chắc muốn hủy các thay đổi? Dữ liệu đã chỉnh sửa sẽ bị mất.')) {
             restoreOriginalData();
             exitEditMode();
         }

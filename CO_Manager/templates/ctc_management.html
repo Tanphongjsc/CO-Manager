@@ -7,25 +7,7 @@
 {% block css %}
     {# Thêm CSS cho Select2 #}
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="{% static 'css/ctc_management.css' %}">
-    
-    {# Thêm một chút style để Select2 hiển thị đẹp hơn trong layout này #}
-    <style>
-        .select2-container--default .select2-selection--single {
-            height: 38px;
-            border: 1px solid #ced4da;
-            border-radius: 0.25rem;
-        }
-        .select2-container--default .select2-selection--single .select2-selection__rendered {
-            line-height: 36px;
-        }
-        .select2-container--default .select2-selection--single .select2-selection__arrow {
-            height: 36px;
-        }
-        .search-filter-item .select2-container {
-            width: 300px !important; /* Ghi đè chiều rộng mặc định */
-        }
-    </style>
+    <link rel="stylesheet" href="{% static 'css/ctc_management.css' %}?v=2.1">
 {% endblock %}
 
 {% block content %}
@@ -44,7 +26,7 @@
                             <option value="{{ lxs }}">{{ lxs }}</option>
                         {% endfor %}
                     </select>
-                    <button id="ctc-filter-btn" class="btn btn-primary">
+                    <button id="ctc-filter-btn" class="btn btn-secondary">
                         <i class="fas fa-filter"></i>
                         <span class="btn-text">Lọc</span>
                     </button>
@@ -71,7 +53,7 @@
                     <th>Số Tờ Khai HQ</th>
                     <th>Số Lượng</th>
                     <th>Trị Giá FOB</th>
-                    <th>Thao tác</th>
+                    <th class="col-actions">Thao tác</th>
                 </tr>
             </thead>
             <tbody>
@@ -113,8 +95,8 @@
         <div class="modal-header">
             <h3 id="modalTitle"></h3>
             <div class="modal-actions">
-                <button id="exportExcelBtn" class="btn btn-success" style="display: none;"><i class="fas fa-file-excel"></i> Xuất Excel</button>
-                <button id="exportPdfBtn" class="btn btn-danger" style="display: none;"><i class="fas fa-file-pdf"></i> Xuất PDF</button>
+                <button id="exportExcelBtn" class="btn btn-secondary" style="display: none;"><i class="fas fa-file-excel"></i> Xuất Excel</button>
+                <button id="exportPdfBtn" class="btn btn-secondary" style="display: none;"><i class="fas fa-file-pdf"></i> Xuất PDF</button>
                 <button id="toggleEditBtn" type="button" class="btn btn-warning" style="display: none;"><i class="fas fa-edit"></i> Sửa</button>
                 <button id="cancelEditBtn" type="button" class="btn btn-secondary" style="display: none;"><i class="fas fa-times"></i> Hủy</button>
             </div>
@@ -194,8 +176,8 @@
             </div>
         </form>
         <div class="modal-footer">
-            <button id="saveCCTCBtn" type="submit" form="ctcForm" class="btn btn-primary"><i class="fas fa-save"></i> Lưu</button>
             <button id="closeModalBtn" type="button" class="btn btn-secondary"><i class="fas fa-times"></i> Đóng</button>
+            <button id="saveCCTCBtn" type="submit" form="ctcForm" class="btn btn-primary"><i class="fas fa-save"></i> Lưu</button>
         </div>
     </div>
 </div>
@@ -221,9 +203,9 @@
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 
     {# Các script tùy chỉnh của bạn #}
-    <script src="{% static 'js/ctc_core.js' %}"></script>
+    <script src="{% static 'js/ctc_core.js' %}?v=2.2"></script>
     <script src="{% static 'js/ctc_data_handler.js' %}"></script>
-    <script src="{% static 'js/ctc_events.js' %}"></script>
+    <script src="{% static 'js/ctc_events.js' %}?v=2.2"></script>
 
     {# Script để khởi tạo Select2 #}
     <script>
