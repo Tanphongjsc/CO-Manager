@@ -224,13 +224,13 @@ document.addEventListener('DOMContentLoaded', function () {
         renderPreviewTable();
     }
 
-    function handleContainerClick(event) {
+    async function handleContainerClick(event) {
         // Xử lý nút Xóa
         const deleteButton = event.target.closest('.delete-material-btn');
         if (deleteButton) {
             const { itemIndex, materialId } = deleteButton.dataset;
             const materialName = dataStore.order_items[itemIndex].materials[materialId]?.name || 'NVL này';
-            if (confirm(`Bạn có chắc chắn muốn xóa "${materialName}" (ID: ${materialId}) khỏi sản phẩm này?`)) {
+            if (await coConfirm(`Bạn có chắc chắn muốn xóa "${materialName}" (ID: ${materialId}) khỏi sản phẩm này?`)) {
                 delete dataStore.order_items[itemIndex].materials[materialId];
                 recalculateAllData();
                 renderEditForm();
@@ -295,7 +295,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     async function handleSaveChanges() {
-        if (!confirm('Bạn có chắc chắn muốn lưu các thay đổi này không?')) return;
+        if (!await coConfirm('Bạn có chắc chắn muốn lưu các thay đổi này không?')) return;
 
         const saveBtn = document.getElementById('save-btn');
         const pk = dataStore.id_lenh_san_xuat;

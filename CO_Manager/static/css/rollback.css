@@ -1,255 +1,53 @@
-/* Rollback specific styles */
-.page-header {
-    background-color: #2d4154;
-    color: white;
-    padding: 15px 20px;
-    font-size: 20px;
-    font-weight: bold;
-    margin-bottom: 0;
+/* Bảng 14 cột: cố định tỉ lệ cột để tiêu đề nào cũng gọn trong 2 dòng, cột thao tác luôn nhìn thấy.
+   Tổng bề rộng các cột là 1450px. --an là tổng các cột cuối bị khuất khi khung hẹp hơn: bảng được nới đúng
+   bằng số đó (cột tên nguyên liệu nhận phần dư) để vạch của cột thao tác trùng ranh giới cột, không cắt ngang chữ.
+   Các mốc @container cộng thêm 17px vì trình duyệt tính cả thanh cuộn dọc vào bề rộng khung. */
+.table-wrapper { container-type: inline-size; }
+.data-table { width: calc(100% + var(--an, 0px)); min-width: 1450px; table-layout: fixed; }
+.data-table th, #nguyenLieuTable th { padding: 10px 6px; text-align: center; white-space: normal; text-wrap: balance; }
+.data-table td { padding: 8px 10px; }
+
+.data-table th:nth-child(1) { width: 74px; }
+.data-table th:nth-child(2) { width: 124px; }
+.data-table th:nth-child(3) { width: 80px; }
+.data-table th:nth-child(4) { width: 56px; text-wrap: wrap; }
+.data-table th:nth-child(5), .data-table th:nth-child(6) { width: 116px; }
+.data-table th:nth-child(7) { width: 62px; }
+.data-table th:nth-child(8), .data-table th:nth-child(9), .data-table th:nth-child(10) { width: 118px; }
+.data-table th:nth-child(11) { width: 130px; }
+.data-table th:nth-child(12) { width: 104px; }
+.data-table th:nth-child(13) { width: 112px; }
+.data-table th:nth-child(14) { width: 122px; }
+.data-table td:last-child:not([colspan]) { padding-inline: 4px; }
+
+@container (max-width: 1466px) {
+    .data-table { --an: 112px; } /* trạng thái */
+    .data-table th:nth-child(2) { width: auto; }
+}
+@container (max-width: 1354px) { .data-table { --an: 216px; } } /* + ngày tạo */
+@container (max-width: 1250px) { .data-table { --an: 346px; } } /* + ghi chú */
+@container (max-width: 1120px) { .data-table { --an: 464px; } } /* + tồn kho */
+@container (max-width: 1002px) { .data-table { --an: 582px; } }  /* + thành phẩm xuất */
+@container (max-width: 884px) { .data-table { --an: 700px; } }  /* + thành phẩm thu hồi */
+@container (max-width: 766px) { .data-table { --an: 762px; } }  /* + tỷ lệ thu hồi */
+@container (max-width: 704px) { .data-table { --an: 878px; } }  /* + số lượng sản xuất */
+
+/* Mã, đơn vị, ngày, trạng thái căn giữa; con số căn phải để dễ so theo cột */
+.data-table td:is(:nth-child(1), :nth-child(3), :nth-child(4), :nth-child(12), :nth-child(13)) { text-align: center; }
+.data-table td[data-numeric] { text-align: right; }
+.data-table td[data-numeric] input { padding: 0; }
+.data-table td[data-numeric] input:not(:disabled) { padding: 0 6px; }
+.data-table input:disabled::-webkit-inner-spin-button { display: none; }
+
+.ghi-chu-cell textarea { display: block; min-height: 34px; padding: 6px 8px; resize: none; overflow: hidden; field-sizing: content; }
+.ghi-chu-cell textarea:disabled { padding-left: 0; border-color: transparent; background: transparent; color: inherit; }
+
+@media (min-width: 769px) {
+    .data-table tr > :last-child:not([colspan]) { position: sticky; right: 0; box-shadow: -1px 0 0 var(--border-strong); }
+    .data-table td:last-child:not([colspan]) { background: var(--surface); }
 }
 
-.filter-section {
-    background-color: #f0f4f8;
-    padding: 20px;
-    margin-bottom: 0;
-    border-bottom: 1px solid #ddd;
-}
-
-.filter-title {
-    font-weight: bold;
-    margin-bottom: 15px;
-    font-size: 16px;
-}
-
-.filter-form {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-}
-
-.form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-}
-
-.form-group label {
-    font-weight: bold;
-    font-size: 14px;
-}
-
-.form-group select {
-    padding: 8px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    width: 100%;
-}
-
-.button-group {
-    display: flex;
-    justify-content: flex-end;
-    gap: 10px;
-    margin-top: 20px;
-}
-
-.btn {
-    padding: 8px 15px;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    font-weight: bold;
-    transition: background-color 0.3s;
-}
-
-.btn-blue {
-    background-color: #0d6efd;
-    color: white;
-}
-
-.btn-blue:hover {
-    background-color: #0b5ed7;
-}
-
-.btn-red {
-    background-color: #dc3545;
-    color: white;
-}
-
-.btn-red:hover {
-    background-color: #bb2d3b;
-}
-
-.btn-green {
-    background-color: #198754;
-    color: white;
-}
-
-.btn-green:hover {
-    background-color: #157347;
-}
-
-.table-section {
-    padding: 20px;
-    background-color: #f0f4f8;
-}
-
-.table-title {
-    font-weight: bold;
-    margin-bottom: 15px;
-    font-size: 16px;
-}
-
-.data-table {
-    width: 100%;
-    border-collapse: collapse;
-    background-color: #fff;
-    box-shadow: 0 0 10px rgba(0,0,0,0.05);
-}
-
-.data-table th {
-    background-color: #343a40;
-    color: white;
-    padding: 10px;
-    text-align: center;
-    font-size: 13px;
-}
-
-.data-table td {
-    padding: 10px;
-    text-align: center;
-    border: 1px solid #dee2e6;
-    font-size: 13px;
-}
-
-.data-table tr:nth-child(even) {
-    background-color: #f8f9fa;
-}
-
-.view-link {
-    display: inline-block;
-    padding: 4px 10px;
-    background-color: #0d6efd;
-    color: white;
-    text-decoration: none;
-    border-radius: 4px;
-    font-size: 13px;
-    font-weight: bold;
-}
-
-.view-link:hover {
-    background-color: #0b5ed7;
-}
-
-.status-completed {
-    color: #198754;
-    font-weight: bold;
-}
-
-.status-processing {
-    color: #dc3545;
-    font-weight: bold;
-}
-
-/* Thêm style cho trường hợp không có dữ liệu */
-.no-data {
-    text-align: center;
-    padding: 20px;
-    color: #6c757d;
-    font-style: italic;
-}
-
-/* Đảm bảo các số căn phải cho trường số lượng */
-.data-table td.number-cell {
-    text-align: right;
-}
-.btn-edit {
-    background-color: #28a745;
-    color: white;
-    border: none;
-    padding: 4px 8px;
-    border-radius: 3px;
-    cursor: pointer;
-    margin-right: 5px;
-    font-size: 13px;
-    font-weight: bold;
-    transition: background-color 0.3s;
-}
-
-.btn-edit:hover {
-    background-color: #218838;
-}
-
-/* Style cho input khi đang chỉnh sửa */
-.data-table input[type="number"]:not(:disabled) {
-    border: 1px solid #007bff !important;
-    background: white !important;
-    box-shadow: 0 0 3px rgba(0, 123, 255, 0.3);
-}
-
-.data-table input[type="number"]:disabled {
-    border: none !important;
-    background: transparent !important;
-    box-shadow: none !important;
-}
-.btn-delete {
-    background-color: #dc3545;
-    color: white;
-    border: none;
-    padding: 4px 8px;
-    border-radius: 3px;
-    cursor: pointer;
-    margin-right: 5px;
-    font-size: 13px;
-    font-weight: bold;
-    transition: background-color 0.3s;
-}
-
-.btn-delete:hover {
-    background-color: #c82333;
-}
-
-.btn-delete:disabled {
-    background-color: #6c757d;
-    cursor: not-allowed;
-}
-.table-wrapper {
-    max-height: 700px;
-    overflow-y: auto;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-}
-
-/* Thêm style cho cột ghi chú */
-.data-table textarea[name="ghi_chu"]:not(:disabled) {
-    border: 1px solid #007bff !important;
-    background: white !important;
-    box-shadow: 0 0 3px rgba(0, 123, 255, 0.3);
-}
-
-.data-table textarea[name="ghi_chu"]:disabled {
-    border: none !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    color: #212529;
-}
-
-/* Style cho ô ghi chú */
-.data-table td.ghi-chu-cell {
-    max-width: 400px;
-    min-width: 300px;
-    white-space: normal;
-    padding: 5px;
-}
-
-.data-table textarea[name="ghi_chu"] {
-    width: 100%;
-    border: none;
-    background: transparent;
-    padding: 5px;
-    resize: none;
-    font-family: inherit;
-    font-size: inherit;
-    line-height: 1.5;
-    overflow: hidden;
-    min-height: 40px;
+/* Bóng đổ báo còn cột nằm khuất bên dưới, cuộn ngang để xem */
+@container (max-width: 1466px) {
+    .data-table tr > :last-child:not([colspan]) { box-shadow: -1px 0 0 var(--border-strong), -10px 0 12px -8px rgba(15, 23, 42, .22); }
 }

@@ -3,10 +3,6 @@
 
 {% block title %}Quản lý Người dùng - Danh sách{% endblock %}
 
-{% block css %}
-<link rel="stylesheet" href="{% static 'css/user_management.css' %}">
-{% endblock %}
-
 {% block content %}
 <div id="user-management" class="module-content">
   <h2 class="module-title">Quản lý Người dùng</h2>
@@ -14,7 +10,7 @@
   <div class="actions-bar">
     <div class="search-container">
       <input type="text" id="user-search-input" class="form-control" placeholder="Tìm kiếm người dùng...">
-      <button id="user-search-btn" class="btn btn-primary">Tìm kiếm</button>
+      <button id="user-search-btn" class="btn btn-secondary">Tìm kiếm</button>
     </div>
     <button id="add-user-btn" class="btn btn-success">
       <i class="fas fa-plus"></i>
@@ -32,7 +28,7 @@
           <th>Ngày cấp CMND/CCCD</th>
           <th>Địa chỉ</th>
           <th>Vai trò</th>
-          <th>Hành động</th>
+          <th class="col-actions">Hành động</th>
         </tr>
       </thead>
       <tbody>
@@ -66,10 +62,10 @@
         <span class="close">&times;</span>
         <div class="user-add-content">
             <h3>Thêm người dùng mới</h3>
-            <form id="add-user-form">
+            <form id="add-user-form" class="form-grid">
                 {% csrf_token %}
 
-                <div class="form-group">
+                <div class="form-group full-width">
                     <label for="add-user-name">Tên:</label>
                     <input type="text" id="add-user-name" class="form-control" required>
                 </div>
@@ -120,11 +116,11 @@
         <span class="close">&times;</span>
         <div class="user-edit-content">
             <h3>Chỉnh sửa thông tin người dùng</h3>
-            <form id="edit-user-form">
+            <form id="edit-user-form" class="form-grid">
                 {% csrf_token %}
                 <input type="hidden" id="edit-user-id">
 
-                <div class="form-group">
+                <div class="form-group full-width">
                     <label for="edit-user-name">Tên:</label>
                     <input type="text" id="edit-user-name" class="form-control" required>
                 </div>
@@ -173,5 +169,5 @@
 {% endblock %}
 
 {% block javascript %}
-<script src="{% static 'js/user_management.js' %}"></script>
+<script src="{% static 'js/user_management.js' %}?v=2.2"></script>
 {% endblock %}

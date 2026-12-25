@@ -82,11 +82,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // Khởi tạo nút xóa
     function initDeleteButtons() {
         document.querySelectorAll('.btn-delete').forEach(button => {
-            button.addEventListener('click', function () {
+            button.addEventListener('click', async function () {
                 const id = this.dataset.id;
                 const name = this.dataset.name;
 
-                if (confirm(`Bạn có chắc chắn muốn xóa bảng kê WO "${name}"?`)) {
+                if (await coConfirm(`Bạn có chắc chắn muốn xóa bảng kê WO "${name}"?`)) {
                     // Disable button và thay đổi text
                     const originalText = this.textContent;
                     const originalBgColor = this.style.backgroundColor;

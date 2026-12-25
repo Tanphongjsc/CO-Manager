@@ -4,12 +4,12 @@
 {% block title %}Tạo mới bảng kê thu mua từ dân{% endblock %}
 
 {% block css %}
-<link rel="stylesheet" href="{% static 'css/purchase_create.css' %}">
+<link rel="stylesheet" href="{% static 'css/purchase_create.css' %}?v=2.1">
 
 {% endblock %}
 
 {% block content %}
-<div class="page-header">TẠO MỚI BẢNG KÊ THU MUA TỪ DÂN + BẢNG KÊ WO</div>
+<div class="page-header">Tạo mới bảng kê thu mua từ dân và bảng kê WO</div>
 
 <!-- Error message -->
 {% if error %}
@@ -21,7 +21,7 @@
     
     <!-- PHẦN THÔNG TIN THU MUA TỪ DÂN -->
     <div class="form-section">
-        <h3 class="section-title">THÔNG TIN BẢNG KÊ THU MUA TỪ DÂN</h3>
+        <h3 class="section-title">Thông tin bảng kê thu mua từ dân</h3>
         <div class="form-row">
             <div class="form-group">
                 <label for="ma_don_hang">Mã đơn hàng <span class="required">*</span></label>
@@ -72,7 +72,7 @@
 
     <!-- PHẦN THÔNG TIN BẢNG KÊ WO -->
     <div class="form-section">
-        <h3 class="section-title">THÔNG TIN BẢNG KÊ WO</h3>
+        <h3 class="section-title">Thông tin bảng kê WO</h3>
         <div class="form-row">
             <div class="form-group">
                 <label for="ten_hang_hoa">Tên hàng hóa (từ bảng kê thu mua) <span class="required">*</span></label>
@@ -144,8 +144,8 @@
     <!-- BẢNG NHẬP LIỆU THU MUA -->
     <div class="table-section">
         <div class="table-header">
-            <h3>BẢNG NHẬP LIỆU THU MUA</h3>
-            <button type="button" id="addRowBtn" class="btn btn-success" disabled>+ Thêm dòng mới</button>
+            <h3>Bảng nhập liệu thu mua</h3>
+            <button type="button" id="addRowBtn" class="btn btn-outline-primary" disabled>+ Thêm dòng mới</button>
         </div>
         <div class="table-responsive">
             <table class="data-table" id="purchaseTable">
@@ -160,7 +160,7 @@
                         <th>Số lượng <span class="required">*</span></th>
                         <th>Đơn giá <span class="required">*</span></th>
                         <th>Ghi chú</th>
-                        <th>Thao tác</th>
+                        <th class="col-actions">Thao tác</th>
                     </tr>
                 </thead>
                 <tbody id="purchaseTableBody"></tbody>
@@ -171,7 +171,7 @@
     <!-- BẢNG XEM TRƯỚC WO -->
     <div class="table-section">
         <div class="table-header">
-            <h3>BẢNG XEM TRƯỚC WO</h3>
+            <h3>Bảng xem trước WO</h3>
         </div>
         <div class="table-responsive">
             <table class="data-table" id="woTable">
@@ -255,6 +255,6 @@
 {% endblock %}
 
 {% block javascript %}
-<script src="{% static 'js/purchase_create.js' %}"></script>
+<script src="{% static 'js/purchase_create.js' %}?v=2.2"></script>
 
 {% endblock %}

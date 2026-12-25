@@ -3,12 +3,8 @@
 
 {% block title %}Bảng kê WO{% endblock %}
 
-{% block css %}
-<link rel="stylesheet" href="{% static 'css/wo_management.css' %}">
-{% endblock %}
-
 {% block content %}
-<div class="page-header">BẢNG KÊ WO</div>
+<div class="page-header">Bảng kê WO</div>
 
 <div class="filter-section">
     <div class="filter-title">Tìm kiếm và lọc</div>
@@ -34,9 +30,9 @@
             </div>
         </div>
         <div class="button-group">
-            <button type="button" id="btnClearFilter" class="btn btn-primary">Xóa lọc</button>
-            <button type="button" id="btnFilter" class="btn btn-danger">Lọc</button>
-            <a href="#" id="btnCreateNew" class="btn btn-success">Tạo mới</a>
+            <button type="button" id="btnClearFilter" class="btn btn-secondary">Xóa lọc</button>
+            <button type="button" id="btnFilter" class="btn btn-secondary">Lọc</button>
+            <a href="#" id="btnCreateNew" class="btn btn-primary">Tạo mới</a>
         </div>
     </form>
 </div>
@@ -53,7 +49,7 @@
                         <th>Mã HS</th>
                         <th>Số lượng sản phẩm xuất</th>
                         <th>Trị giá FOB</th>
-                        <th>Thao tác</th>
+                        <th class="col-actions">Thao tác</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -67,12 +63,12 @@
                             <td>
                                 <a href="{% url 'wo_ledger_detail' record.id %}" 
                                    class="btn btn-primary btn-sm view-btn" 
-                                   title="Xem chi tiết">XEM</a>
+                                   title="Xem chi tiết">Xem</a>
 
                                 <button class="btn btn-danger btn-sm btn-delete" 
                                         data-id="{{ record.id }}" 
                                         data-name="{{ record.ten_nguyen_lieu }}"
-                                        title="Xóa">XÓA</button>
+                                        title="Xóa">Xóa</button>
                             </td>
                         </tr>
                     {% endfor %}
@@ -86,5 +82,5 @@
 {% endblock %}
 
 {% block javascript %}
-<script src="{% static 'js/wo_management.js' %}"></script>
+<script src="{% static 'js/wo_management.js' %}?v=2.2"></script>
 {% endblock %}

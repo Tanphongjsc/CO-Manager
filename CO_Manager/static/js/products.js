@@ -53,12 +53,12 @@ document.addEventListener('DOMContentLoaded', function() {
     const deleteButtons = document.querySelectorAll('.delete-btn');
     if (deleteButtons) {
         deleteButtons.forEach(button => {
-            button.addEventListener('click', function(e) {
+            button.addEventListener('click', async function(e) {
                 e.preventDefault();
                 const productId = this.getAttribute('data-id');
                 const row = this.closest('tr');
                 
-                if (confirm('Bạn có chắc chắn muốn xóa sản phẩm này?')) {
+                if (await coConfirm('Bạn có chắc chắn muốn xóa sản phẩm này?')) {
                     fetch(CO_BASE + '/products/delete/', {
                         method: 'POST',
                         headers: {
@@ -152,9 +152,9 @@ document.addEventListener('DOMContentLoaded', function() {
         });
 
         document.querySelectorAll('.delete-nhom-btn').forEach(btn => {
-            btn.addEventListener('click', function() {
+            btn.addEventListener('click', async function() {
                 const id = this.getAttribute('data-id');
-                if (confirm('Bạn có chắc chắn muốn xóa nhóm này?')) {
+                if (await coConfirm('Bạn có chắc chắn muốn xóa nhóm này?')) {
                     fetch(`${CO_BASE}/api/nhom-vthh/delete/${id}/`, {
                         method: 'POST',
                         headers: {'X-CSRFToken': getCsrfToken()}

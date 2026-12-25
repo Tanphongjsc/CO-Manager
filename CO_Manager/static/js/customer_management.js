@@ -227,12 +227,12 @@ document.addEventListener('DOMContentLoaded', function() {
     // Xóa khách hàng
     if (deleteButtons) {
         deleteButtons.forEach(button => {
-            button.addEventListener('click', function(e) {
+            button.addEventListener('click', async function(e) {
                 e.preventDefault();
                 const customerId = this.getAttribute('data-id');
                 const row = this.closest('tr');
 
-                if (confirm('Bạn có chắc chắn muốn xóa khách hàng này?')) {
+                if (await coConfirm('Bạn có chắc chắn muốn xóa khách hàng này?')) {
                     fetch(CO_BASE + '/customers/delete/', {
                         method: 'POST',
                         headers: {

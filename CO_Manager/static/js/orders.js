@@ -329,12 +329,12 @@ document.addEventListener('DOMContentLoaded', function() {
     const deleteButtons = document.querySelectorAll('.delete-order-btn');
     if (deleteButtons) {
         deleteButtons.forEach(btn => {
-            btn.addEventListener('click', function(e) {
+            btn.addEventListener('click', async function(e) {
                 e.preventDefault();
                 const idLsx = this.getAttribute('data-id-lsx');
                 const row = this.closest('tr');
 
-                if (confirm('Bạn có chắc chắn muốn xóa đơn hàng này? Toàn bộ chi tiết lệnh sản xuất cũng sẽ bị xóa.')) {
+                if (await coConfirm('Bạn có chắc chắn muốn xóa đơn hàng này? Toàn bộ chi tiết lệnh sản xuất cũng sẽ bị xóa.')) {
                     fetch(CO_BASE + '/orders/delete/', {
                         method: 'POST',
                         headers: {

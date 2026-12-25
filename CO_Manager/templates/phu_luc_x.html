@@ -6,7 +6,7 @@
 
 {% block css %}
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css">
-<link rel="stylesheet" href="{% static 'css/phu_luc_x.css' %}">
+<link rel="stylesheet" href="{% static 'css/phu_luc_x.css' %}?v=2.2">
 {% endblock %}
 
 {% block content %}
@@ -42,7 +42,7 @@
                     <th>Địa chỉ</th>
                     <th>Ngày tạo</th>
                     <th>Ghi chú</th>
-                    <th>Thao tác</th>
+                    <th class="col-actions">Thao tác</th>
                 </tr>
             </thead>
             <tbody id="main-table-body">
@@ -163,10 +163,10 @@
         
         <div class="form-actions">
             <div class="export-buttons">
-                <button type="button" id="export-word-btn" class="btn btn-outline-primary">
+                <button type="button" id="export-word-btn" class="btn btn-secondary">
                     <i class="fas fa-file-word"></i> Word
                 </button>
-                <button type="button" id="export-pdf-btn" class="btn btn-outline-danger">
+                <button type="button" id="export-pdf-btn" class="btn btn-secondary">
                     <i class="fas fa-file-pdf"></i> PDF
                 </button>
             </div>
@@ -179,11 +179,11 @@
     <div class="modal-content">
         <span class="close">&times;</span>
         <h3>Chỉnh sửa Phụ lục X</h3>
-        <form id="edit-appendix-form">
+        <form id="edit-appendix-form" class="form-grid">
             {% csrf_token %}
             <input type="hidden" id="edit-appendix-id">
 
-            <div class="form-group">
+            <div class="form-group full-width">
                 <label for="edit-ten-hang-hoa">Tên hàng hóa</label>
                 <input type="text" id="edit-ten-hang-hoa" class="form-control" required>
             </div>
@@ -209,5 +209,5 @@
 {% block javascript %}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
-<script src="{% static 'js/phu_luc_x.js' %}"></script>
+<script src="{% static 'js/phu_luc_x.js' %}?v=2.2"></script>
 {% endblock %}

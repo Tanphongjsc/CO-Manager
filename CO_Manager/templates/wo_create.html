@@ -3,12 +3,8 @@
 
 {% block title %}Tạo mới bảng kê WO{% endblock %}
 
-{% block css %}
-<link rel="stylesheet" href="{% static 'css/wo_create.css' %}">
-{% endblock %}
-
 {% block content %}
-<div class="page-header">TẠO MỚI BẢNG KÊ WO</div>
+<div class="page-header">Tạo mới bảng kê WO</div>
 
 <form id="woForm" method="post">
     {% csrf_token %}
@@ -157,5 +153,5 @@
 {% endblock %}
 
 {% block javascript %}
-<script src="{% static 'js/wo_create.js' %}"></script>
+<script src="{% static 'js/wo_create.js' %}?v=2.2"></script>
 {% endblock %}

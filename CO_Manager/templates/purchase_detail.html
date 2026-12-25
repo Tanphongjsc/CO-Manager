@@ -4,11 +4,11 @@
 {% block title %}Chi tiết bảng kê thu mua từ dân{% endblock %}
 
 {% block css %}
-<link rel="stylesheet" href="{% static 'css/purchase_detail.css' %}">
+<link rel="stylesheet" href="{% static 'css/purchase_detail.css' %}?v=2.1">
 {% endblock %}
 
 {% block content %}
-<div class="page-header">CHI TIẾT BẢNG KÊ THU MUA TỪ DÂN</div>
+<div class="page-header">Chi tiết bảng kê thu mua từ dân</div>
 
 <form id="purchaseDetailForm" method="post" data-record-id="{{ record.id_bang_ke_thu_mua_tu_dan }}">
     {% csrf_token %}
@@ -53,9 +53,9 @@
 
     <div class="table-section">
         <div class="table-header">
-            <button type="button" id="exportExcelBtn" class="btn btn-success">Xuất file Excel</button>
-            <button type="button" id="exportPdfBtn" class="btn btn-danger">Xuất file PDF</button>
-            <button type="button" id="addRowBtn" class="btn btn-success" style="display: none;">+ Thêm dòng mới</button>
+            <button type="button" id="exportExcelBtn" class="btn btn-secondary"><i class="fas fa-file-excel"></i> Xuất file Excel</button>
+            <button type="button" id="exportPdfBtn" class="btn btn-secondary"><i class="fas fa-file-pdf"></i> Xuất file PDF</button>
+            <button type="button" id="addRowBtn" class="btn btn-outline-primary" style="display: none;">+ Thêm dòng mới</button>
             <button type="button" id="editBtn" class="btn btn-primary">Chỉnh sửa</button>
         </div>
         <div class="table-responsive">
@@ -211,96 +211,11 @@
         </div>
         <div class="modal-footer">
             <button type="button" id="cancelExportBtn" class="btn btn-secondary">Hủy</button>
-            <button type="button" id="exportSelectedExcelBtn" class="btn btn-success">Xuất Excel</button>
-            <button type="button" id="exportSelectedPdfBtn" class="btn btn-danger">Xuất PDF</button>
+            <button type="button" id="exportSelectedExcelBtn" class="btn btn-secondary"><i class="fas fa-file-excel"></i> Xuất Excel</button>
+            <button type="button" id="exportSelectedPdfBtn" class="btn btn-secondary"><i class="fas fa-file-pdf"></i> Xuất PDF</button>
         </div>
     </div>
 </div>
-
-<style>
-.checkbox-list {
-    max-height: 200px;
-    overflow-y: auto;
-    border: 1px solid #ddd;
-    padding: 10px;
-    border-radius: 4px;
-    background-color: #fafafa;
-}
-
-.checkbox-list label {
-    display: block;
-    margin-bottom: 8px;
-    font-weight: normal;
-    padding: 5px;
-    border-radius: 3px;
-    cursor: pointer;
-}
-
-.checkbox-list label:hover {
-    background-color: #e3f2fd;
-}
-
-.checkbox-list input[type="checkbox"] {
-    margin-right: 8px;
-}
-
-.modal-content {
-    max-height: 90vh;
-    overflow-y: auto;
-}
-
-.form-row {
-    display: flex;
-    gap: 10px;
-}
-
-.form-row .form-group {
-    flex: 1;
-}
-
-.modal {
-    position: fixed;
-    z-index: 1000;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    overflow: auto;
-    background-color: rgba(0,0,0,0.5);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.modal-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 15px 20px;
-    border-bottom: 1px solid #ddd;
-}
-
-.modal-body {
-    padding: 20px;
-}
-
-.modal-footer {
-    padding: 15px 20px;
-    border-top: 1px solid #ddd;
-    text-align: right;
-}
-
-.close-export {
-    color: #aaa;
-    font-size: 28px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.close-export:hover {
-    color: #000;
-}
-</style>
 
 <!-- Modal thêm người mới -->
 <div id="addPersonModal" class="modal" style="display: none;">
@@ -341,5 +256,5 @@
 {% endblock %}
 
 {% block javascript %}
-<script src="{% static 'js/purchase_detail.js' %}"></script>
+<script src="{% static 'js/purchase_detail.js' %}?v=2.2"></script>
 {% endblock %}

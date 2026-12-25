@@ -629,8 +629,8 @@ document.addEventListener('DOMContentLoaded', () => {
         rowCounter = rows.length;
     }
 
-    function handleCancel() {
-        if (confirm('Bạn có chắc muốn hủy? Dữ liệu đã nhập sẽ bị mất.')) {
+    async function handleCancel() {
+        if (await coConfirm('Bạn có chắc muốn hủy? Dữ liệu đã nhập sẽ bị mất.')) {
             window.history.back();
         }
     }

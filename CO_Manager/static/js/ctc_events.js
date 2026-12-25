@@ -26,7 +26,7 @@ const handleMainTableActions = async (e) => {
     const ctcId = button.dataset.id;
 
     if (button.classList.contains('delete-btn')) {
-        if (!confirm(`Bạn chắc chắn muốn xóa CTC ID: ${ctcId}?`)) return;
+        if (!await coConfirm(`Bạn chắc chắn muốn xóa CTC ID: ${ctcId}?`)) return;
         try {
             const response = await fetch(`${CO_BASE}/api/ctc/${ctcId}/delete/`, {
                 method: 'DELETE',

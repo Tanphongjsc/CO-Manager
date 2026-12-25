@@ -3,11 +3,11 @@
 {% block title %}Trừ lùi nguyên liệu{% endblock %}
 
 {% block css %}
-<link rel="stylesheet" href="{% static 'css/rollback.css' %}">
+<link rel="stylesheet" href="{% static 'css/rollback.css' %}?v=2.2">
 {% endblock %}
 
 {% block content %}
-<div class="page-header">TRỪ LÙI NGUYÊN LIỆU</div>
+<div class="page-header">Trừ lùi nguyên liệu</div>
 <div class="filter-section">
     <div class="filter-title">Tìm kiếm và lọc</div>
     <div class="filter-form">
@@ -28,9 +28,9 @@
         </div>
     </div>
     <div class="button-group">
-        <button id="btnClearFilter" class="btn btn-blue">Xóa lọc</button>
-        <button id="btnFilter" class="btn btn-red">Lọc</button>
-        <button id="btnCreateNew" class="btn btn-green">Tạo mới</button>
+        <button id="btnClearFilter" class="btn btn-secondary">Xóa lọc</button>
+        <button id="btnFilter" class="btn btn-secondary">Lọc</button>
+        <button id="btnCreateNew" class="btn btn-primary">Tạo mới</button>
     </div>
 </div>
 <div class="table-section">
@@ -52,7 +52,7 @@
                     <th>Ghi chú</th>
                     <th>Ngày tạo</th>
                     <th>Trạng thái</th>
-                    <th>Thao tác</th>
+                    <th class="col-actions">Thao tác</th>
                 </tr>
             </thead>
             <tbody id="tableData">
@@ -92,14 +92,14 @@
                         {{ record.trang_thai }}
                     </td>
                     <td>
-                        <button class="btn-edit" data-id="{{ record.id_bang_ke_tru_lui }}" style="margin-right: 5px;">SỬA</button>
-                        <a href="{% url 'rollback_detail' record.id_bang_ke_tru_lui %}" class="view-link" style="margin-right: 5px;">XEM</a>
-                        <button class="btn-delete" data-id="{{ record.id_bang_ke_tru_lui }}">XÓA</button>
+                        <button class="btn-edit" data-id="{{ record.id_bang_ke_tru_lui }}">Sửa</button>
+                        <a href="{% url 'rollback_detail' record.id_bang_ke_tru_lui %}" class="view-link">Xem</a>
+                        <button class="btn-delete" data-id="{{ record.id_bang_ke_tru_lui }}" data-name="{{ record.ten_nguyen_lieu }}">Xóa</button>
                     </td>
                 </tr>
                 {% empty %}
                 <tr>
-                    <td colspan="14" style="text-align: center;">Không có dữ liệu</td>
+                    <td colspan="14" class="empty-message">Không có dữ liệu</td>
                 </tr>
                 {% endfor %}
             </tbody>
@@ -109,5 +109,5 @@
 {% endblock %}
 
 {% block javascript %}
-<script src="{% static 'js/rollback.js' %}"></script>
+<script src="{% static 'js/rollback.js' %}?v=2.2"></script>
 {% endblock %}

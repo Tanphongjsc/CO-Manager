@@ -372,8 +372,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    function handleCancel() {
-        if (confirm('Bạn có chắc muốn hủy? Dữ liệu đã nhập sẽ bị mất.')) {
+    async function handleCancel() {
+        if (await coConfirm('Bạn có chắc muốn hủy? Dữ liệu đã nhập sẽ bị mất.')) {
             window.location.href = CO_BASE + '/wo/';
         }
     }

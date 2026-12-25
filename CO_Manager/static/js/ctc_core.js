@@ -215,8 +215,8 @@ const calculateThanhTien = (row) => {
     }
 };
 
-const confirmCloseModal = () => {
-    if (isEditMode && !confirm("Bạn có thay đổi chưa lưu. Bạn có chắc muốn đóng?")) return false;
+const confirmCloseModal = async () => {
+    if (isEditMode && !await coConfirm("Bạn có thay đổi chưa lưu. Bạn có chắc muốn đóng?")) return false;
     closeModal();
     return true;
 };

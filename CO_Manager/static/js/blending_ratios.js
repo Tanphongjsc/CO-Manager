@@ -56,7 +56,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const row = deleteButton.closest('tr');
             
             // Hỏi xác nhận trước khi xóa
-            if (!confirm(`Bạn có chắc chắn muốn xóa tỉ lệ phối trộn cho Lệnh Sản Xuất ${pk} không? Hành động này không thể hoàn tác.`)) {
+            if (!await coConfirm(`Bạn có chắc chắn muốn xóa tỉ lệ phối trộn cho Lệnh Sản Xuất ${pk} không? Hành động này không thể hoàn tác.`)) {
                 return;
             }
 

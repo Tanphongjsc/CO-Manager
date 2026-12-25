@@ -4,14 +4,7 @@
 {% block title %}Quản lý Đơn hàng - Danh sách{% endblock %}
 
 {% block css %}
-<link rel="stylesheet" href="{% static 'css/orders.css' %}?v=1.1">
-<link rel="stylesheet" href="{% static 'css/customer_management.css' %}?v=1.1">
-<style>
-    .modal-content-wide {
-        max-width: 1300px !important;
-        width: 95% !important;
-    }
-</style>
+<link rel="stylesheet" href="{% static 'css/orders.css' %}?v=2.1">
 {% endblock %}
 
 {% block content %}
@@ -24,7 +17,7 @@
     <div class="actions-bar">
         <div class="search-container">
             <input type="text" id="order-search-input" class="form-control" placeholder="Tìm kiếm đơn hàng...">
-            <button id="order-search-btn" class="btn btn-primary">Tìm kiếm</button>
+            <button id="order-search-btn" class="btn btn-secondary">Tìm kiếm</button>
         </div>
         <button id="add-order-btn" class="btn btn-success">
             <i class="fas fa-plus"></i>
@@ -40,7 +33,7 @@
             <th>Mã sản xuất</th>
             <th>Khách hàng</th>
             <th>Ngày tạo</th>
-            <th>Thao tác</th>
+            <th class="col-actions">Thao tác</th>
             </tr>
         </thead>
         <tbody>
@@ -78,7 +71,7 @@
         <span class="close">&times;</span>
         <div class="customer-add-content">
             <h3>Tạo đơn hàng mới</h3>
-            <form id="add-order-form">
+            <form id="add-order-form" class="form-grid">
                 {% csrf_token %}
 
                 <div class="form-group">
@@ -107,7 +100,7 @@
                 </div>
 
                 <!-- Phần chọn sản phẩm -->
-                <div class="form-group" style="grid-column: 1 / -1;">
+                <div class="form-group full-width">
                     <label>Sản phẩm trong đơn hàng:</label>
                     <div id="product-list" class="product-list-container">
                         <div class="product-row" data-index="0">
@@ -127,7 +120,7 @@
                 </div>
 
                 <!-- Bảng định mức NVL tự tính -->
-                <div class="form-group" style="grid-column: 1 / -1;">
+                <div class="form-group full-width">
                     <label>Định mức nguyên vật liệu (tự tính):</label>
                     <div class="dinh-muc-scroll-container">
                         <table class="standard-table" id="dinh-muc-table">
@@ -162,13 +155,13 @@
         <span class="close">&times;</span>
         <div class="customer-edit-content">
             <h3>Sửa đơn hàng</h3>
-            <form id="edit-order-form">
+            <form id="edit-order-form" class="form-grid">
                 {% csrf_token %}
                 <input type="hidden" id="edit-order-id-lsx">
 
                 <div class="form-group">
                     <label>Mã lệnh sản xuất:</label>
-                    <input type="text" id="edit-order-id-lsx-display" class="form-control" readonly style="background:#f3f4f6;">
+                    <input type="text" id="edit-order-id-lsx-display" class="form-control" readonly>
                 </div>
 
                 <div class="form-group">
@@ -192,7 +185,7 @@
                 </div>
 
                 <!-- Phần chọn sản phẩm -->
-                <div class="form-group" style="grid-column: 1 / -1;">
+                <div class="form-group full-width">
                     <label>Sản phẩm trong đơn hàng:</label>
                     <div id="edit-product-list" class="product-list-container"></div>
                     <button type="button" id="edit-add-product-row-btn" class="btn btn-secondary" style="margin-top:8px;">
@@ -201,7 +194,7 @@
                 </div>
 
                 <!-- Bảng định mức NVL tự tính -->
-                <div class="form-group" style="grid-column: 1 / -1;">
+                <div class="form-group full-width">
                     <label>Định mức nguyên vật liệu (tự tính):</label>
                     <div class="dinh-muc-scroll-container">
                         <table class="standard-table" id="edit-dinh-muc-table">
@@ -233,5 +226,5 @@
 {% endblock %}
 
 {% block javascript %}
-<script src="{% static 'js/orders.js' %}?v=1.1"></script>
+<script src="{% static 'js/orders.js' %}?v=2.2"></script>
 {% endblock %}
