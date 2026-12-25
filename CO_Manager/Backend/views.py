@@ -1343,7 +1343,7 @@ def fetch_erp_data(model=None, endpoint=None, params=None, fields=None, session=
 
 def orders(request):
     # Truy vấn danh sách đơn hàng từ cơ sở dữ liệu
-    orders = LenhSanXuat.objects.all().order_by('-id_lenh_san_xuat')
+    orders = LenhSanXuat.objects.select_related('id_khach_hang').order_by('-id_lenh_san_xuat')
 
     for order in orders:
         if order.id_don_hang:
@@ -2374,7 +2374,7 @@ def blending_ratios_export(request, pk):
 
 
 # ==================== HELPER FUNCTIONS ====================
-def _get_vat_tu_info(id_san_pham):
+def _get_vat_tu_info(id_san_pham, vat_tus=None):
     """
     Get VatTu information by product ID - exclude NVL-THÔ items
     Returns tuple: (vat_tu_object, ty_le_thu_hoi, don_vi_tinh, ten_nguyen_lieu, ma_hs)
@@ -2382,7 +2382,7 @@ def _get_vat_tu_info(id_san_pham):
     try:
         if id_san_pham:
             # SỬA: Lấy tất cả trừ NVL - THÔ
-            vat_tu = VatTu.objects.get(id_san_pham=id_san_pham)
+            vat_tu = VatTu.objects.get(id_san_pham=id_san_pham) if vat_tus is None else vat_tus[id_san_pham]
             if vat_tu.nhom_vthh != 'NVL - THÔ':  # Thêm điều kiện này
                 return (
                     vat_tu,
@@ -2391,7 +2391,7 @@ def _get_vat_tu_info(id_san_pham):
                     vat_tu.ten_khac,
                     vat_tu.ma_hs
                 )
-    except VatTu.DoesNotExist:
+    except (VatTu.DoesNotExist, KeyError):
         pass
     return None, None, 'kg', None, ''
 
@@ -2450,13 +2450,13 @@ def _determine_status(record, so_luong_san_pham_xuat, so_luong_thanh_pham_thu_ho
         return "Đang xử lý"
 
 
-def _format_rollback_record(record):
+def _format_rollback_record(record, vat_tus=None):
     """
     Format a single rollback record for display
     Returns formatted dictionary
     """
     # Get VatTu information - only for NVL-KHÔ items
-    vat_tu, ty_le_thu_hoi, don_vi_tinh, ten_khac, ma_hs = _get_vat_tu_info(record.id_san_pham)
+    vat_tu, ty_le_thu_hoi, don_vi_tinh, ten_khac, ma_hs = _get_vat_tu_info(record.id_san_pham, vat_tus)
     
     # Use alternative name from VatTu if available
     ten_nguyen_lieu = ten_khac or record.ten_nguyen_lieu
@@ -2526,7 +2526,8 @@ def rollback(request):
         records = records.filter(id_lenh_san_xuat__id_lenh_san_xuat=ma_lenh_sx)
     
     # Format records for display
-    formatted_records = [_format_rollback_record(record) for record in records]
+    vat_tus = VatTu.objects.in_bulk({x.id_san_pham for x in records})
+    formatted_records = [_format_rollback_record(record, vat_tus) for record in records]
     
     # Get order list for dropdown
     don_hang_list = LenhSanXuat.objects.values_list('id_don_hang', flat=True).distinct()
@@ -2973,13 +2974,13 @@ def rollback_export_excel(request, pk):
 
 
 # ==================== PURCHASE FROM PEOPLE VIEWS ====================
-def get_vat_tu_info_general(id_san_pham):
+def get_vat_tu_info_general(id_san_pham, vat_tus=None):
     """
     Get general VatTu information (for purchase, WO) — không giới hạn nhóm NVL
     Returns: (ten_nguyen_lieu, don_vi_tinh, ma_hs, ty_le_thu_hoi)
     """
     try:
-        vat_tu = VatTu.objects.get(id_san_pham=id_san_pham)
+        vat_tu = VatTu.objects.get(id_san_pham=id_san_pham) if vat_tus is None else vat_tus[id_san_pham]
         ten_nguyen_lieu = vat_tu.ten_khac or vat_tu.ten_sp_chinh or f"Sản phẩm {id_san_pham}"
         return (
             ten_nguyen_lieu,
@@ -2987,7 +2988,7 @@ def get_vat_tu_info_general(id_san_pham):
             vat_tu.ma_hs or '',
             vat_tu.ty_le_thu_hoi or 0
         )
-    except VatTu.DoesNotExist:
+    except (VatTu.DoesNotExist, KeyError):
         return (f"Sản phẩm {id_san_pham}", 'kg', '', 0)
     
 def purchase(request):
@@ -3004,16 +3005,17 @@ def purchase(request):
         records = records.filter(id_lenh_san_xuat__id_lenh_san_xuat=ma_lenh_sx)
 
     formatted_records = []
+    vat_tus = VatTu.objects.in_bulk({x.id_san_pham for x in records})
+    # Duyệt ngược khóa chính để giữ đúng bản ghi mà .first() trả về
+    tru_lui = {(x.id_lenh_san_xuat_id, x.id_san_pham): x for x in BangKeTruLuiNguyenLieu.objects.filter(
+        id_lenh_san_xuat__in={x.id_lenh_san_xuat_id for x in records}).order_by('-pk')}
     for record in records:
         # Lấy số lượng sản phẩm xuất từ bảng kê trừ lùi
-        rollback_record = BangKeTruLuiNguyenLieu.objects.filter(
-            id_lenh_san_xuat=record.id_lenh_san_xuat,
-            id_san_pham=record.id_san_pham
-        ).first()
+        rollback_record = tru_lui.get((record.id_lenh_san_xuat_id, record.id_san_pham))
         so_luong_san_pham_xuat = rollback_record.so_luong_san_pham_xuat if rollback_record else 0
 
         # Lấy thông tin vật tư và tỷ lệ thu hồi
-        ten_nguyen_lieu, _, _, ty_le_thu_hoi = get_vat_tu_info_general(record.id_san_pham)
+        ten_nguyen_lieu, _, _, ty_le_thu_hoi = get_vat_tu_info_general(record.id_san_pham, vat_tus)
 
         # Thời gian thu mua là chuỗi từ model
         thoi_gian_thu_mua = record.ngay_lap_giay_to if record.ngay_lap_giay_to else ''
@@ -4609,15 +4611,16 @@ def wo_ledger(request):
         wo_records = wo_records.filter(id_lenh_san_xuat__id_lenh_san_xuat=ma_lenh_sx)
 
     formatted_records = []
+    vat_tus = VatTu.objects.in_bulk({x.id_san_pham for x in wo_records})
+    # Duyệt ngược khóa chính để giữ đúng bản ghi mà .first() trả về
+    tru_lui = {(x.id_lenh_san_xuat_id, x.id_san_pham): x for x in BangKeTruLuiNguyenLieu.objects.filter(
+        id_lenh_san_xuat__in={x.id_lenh_san_xuat_id for x in wo_records}).order_by('-pk')}
     for wo_record in wo_records:
         # Get material info
-        ten_nguyen_lieu, _, ma_hs, _ = get_vat_tu_info_general(wo_record.id_san_pham)
+        ten_nguyen_lieu, _, ma_hs, _ = get_vat_tu_info_general(wo_record.id_san_pham, vat_tus)
 
         # Get product output quantity from rollback table
-        rollback_record = BangKeTruLuiNguyenLieu.objects.filter(
-            id_lenh_san_xuat=wo_record.id_lenh_san_xuat,
-            id_san_pham=wo_record.id_san_pham
-        ).first()
+        rollback_record = tru_lui.get((wo_record.id_lenh_san_xuat_id, wo_record.id_san_pham))
         so_luong_san_pham_xuat = rollback_record.so_luong_san_pham_xuat if rollback_record else 0
 
         formatted_record = {
