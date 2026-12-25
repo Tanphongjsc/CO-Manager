@@ -3735,6 +3735,14 @@ def add_nguoi(request):
         return JsonResponse({
             'status': 'success',
             'message': 'Thêm người thành công',
+            'nguoi': {
+                'id': nguoi.id,
+                'ten': nguoi.ten,
+                'so_cmnd_cccd': nguoi.so_cmnd_cccd,
+                'ngay_cap_cmnd_cccd': nguoi.ngay_cap_cmnd_cccd,
+                'dia_chi': nguoi.dia_chi,
+                'vai_tro': nguoi.vai_tro,
+            },
         })
         
     except json.JSONDecodeError:
